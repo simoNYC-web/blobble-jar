@@ -1,0 +1,1641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Blobble Jar">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#efe6ff">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="alternate icon" href="data:image/png;base64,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">
+<meta name="version" content="2.1.0">
+<title>Blobble Jar</title>
+<style>
+:root{
+  --bg:#f1eaff; --bg2:#e1f6ef; --ink:#3b2a4a; --panel:#ffffff; --jar:#fcfbff; --edge:#c2b0e6;
+  --accent:#e0528f; --accent2:#6cc7ef; --muted:#7a6a8c; --shadow:#d5c6ee; --danger:#f2606e; --green:#2f9e5b;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1e1631; --bg2:#14262a; --ink:#f6eefe; --panel:#2e2447; --jar:#251c3a; --edge:#7a64a8;
+    --muted:#b9a8d0; --shadow:#120c20; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1e1631; --bg2:#14262a; --ink:#f6eefe; --panel:#2e2447; --jar:#251c3a; --edge:#7a64a8;
+  --muted:#b9a8d0; --shadow:#120c20; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(120% 80% at 20% 0%,var(--bg),transparent 70%),linear-gradient(165deg,var(--bg),var(--bg2));
+  color:var(--ink);
+  font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  display:flex;flex-direction:column;overflow:hidden;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+  position:fixed;inset:0;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 2px;width:100%;max-width:560px;margin:0 auto}
+.brand{font-weight:900;font-size:clamp(20px,5.5vw,28px);color:var(--accent);letter-spacing:-.01em;line-height:1}
+.brand small{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:2px}
+.stats{display:flex;gap:6px}
+.pill{background:var(--panel);border-radius:16px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;box-shadow:0 2px 0 var(--shadow)}
+.pill span{font-size:12px;color:var(--muted);font-weight:700}
+.pill b{font-size:20px;line-height:1.1}
+.pill canvas{width:34px;height:34px;display:block}
+main{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:4px 8px}
+#game{touch-action:none;display:block;cursor:crosshair;-webkit-user-select:none}
+footer{display:flex;gap:10px;justify-content:center;padding:6px 12px 10px}
+button{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:18px;padding:12px 18px;background:var(--panel);color:var(--ink);box-shadow:0 3px 0 var(--shadow);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+button:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+footer button{font-size:16px;padding:10px 14px;min-width:50px}
+header,footer{touch-action:none}
+button.big{background:var(--accent);color:#fff;font-size:21px;padding:14px 24px;width:100%}
+button.big.alt{background:var(--accent2);color:#14304a}
+button.big.green{background:var(--green)}
+button.big.soft{background:var(--panel);color:var(--ink);border:2px solid var(--shadow)}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(120,90,170,.16);overflow-y:auto;-webkit-overflow-scrolling:touch}
+@supports (background:color-mix(in srgb,red 50%,transparent)){.overlay{background:color-mix(in srgb,var(--bg) 40%,transparent)}}
+.hidden{display:none !important}
+.card{background:var(--panel);border-radius:30px;padding:22px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 6px 0 var(--shadow);margin:auto}
+.card h1,.card h2{margin:0 0 8px;color:var(--accent);font-size:32px;line-height:1.05}
+.card p{margin:0 0 12px;font-size:17px;line-height:1.4}
+.card p.small{font-size:15px}
+.card .hint{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 14px}
+.opt{font-size:15px;padding:10px 12px;border-radius:14px}
+.opt.on{background:var(--accent);color:#fff}
+.opt:disabled{opacity:.55;cursor:default}
+.opt-title{font-weight:900;font-size:16px;margin-top:4px;text-align:left}
+#ladder{width:100%;max-width:320px;height:56px;display:block;margin:4px auto 14px}
+.score-big{font-size:46px;font-weight:900;color:var(--ink);display:block;line-height:1.1}
+.toast.low{top:42%}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--accent);color:#fff;font-weight:900;font-size:17px;padding:10px 18px;border-radius:18px;box-shadow:0 3px 0 var(--shadow);pointer-events:none;z-index:5;text-align:center;max-width:90%}
+#cardList{margin:6px 0 14px}
+.cardrow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:9px 12px;border-radius:14px;background:rgba(127,127,127,.09);margin:6px 0}
+.cardrow.done{background:rgba(56,193,114,.16)}
+.cardrow b{font-size:15px}
+.cardrow span{font-size:13.5px;color:var(--muted);line-height:1.35}
+.cardrow em{font-size:13px;font-style:normal;font-weight:700}
+.stack{display:flex;flex-direction:column;gap:10px}
+/* wide screens: scores on the left, buttons on the right, the jar gets the full height */
+body.land{flex-direction:row}
+body.land header{flex-direction:column;justify-content:center;align-items:stretch;width:96px;max-width:none;margin:0;padding:8px 4px 8px 8px;gap:10px}
+body.land .brand{font-size:17px;text-align:center}
+body.land .brand small{display:none}
+body.land .stats{flex-direction:column;gap:8px}
+body.land .pill{min-width:0;padding:4px 6px}
+body.land main{padding:4px}
+body.land footer{flex-direction:column;justify-content:center;width:96px;padding:8px 8px 8px 4px;gap:10px}
+body.land footer button{font-size:15px;padding:10px 4px;width:100%;border-radius:14px}
+body.land .card{max-width:420px}
+.ver{font-size:12px;opacity:.75;margin-bottom:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Blobble Jar<small>grow the biggest blob!</small></div>
+  <div class="stats">
+    <div class="pill"><span>Score</span><b id="score">0</b></div>
+    <div class="pill"><span>Best</span><b id="best">0</b></div>
+    <div class="pill"><span>Biggest</span><canvas id="nextc"></canvas></div>
+  </div>
+</header>
+
+<main id="wrap">
+  <canvas id="game" aria-label="Game area. Press a blob on the cloud and drag it down into the jar to aim, then let go to shoot."></canvas>
+
+  <div class="overlay" id="titleScreen">
+    <div class="card">
+      <h1>Blobble Jar</h1>
+      <button class="big green hidden" id="continueBtn">▶ Keep playing your jar</button>
+      <div class="hint hidden" id="continueHint"></div>
+      <p class="small"><b>Goal:</b> grow bigger and bigger blobs for the highest score, without letting the jar overflow!</p>
+      <div class="opt-title">Who’s playing?</div>
+      <div class="opts" id="ageOpts"></div>
+      <div class="opts hidden" id="tableOpts"></div>
+      <p class="small">Blobs wait on the ☁️ cloud. Drag one onto a match to grow it (2 times max on the cloud). Then press a blob and drag it down into the jar to aim: the dotted path shows the way, and dragging farther means a faster shot. Let go to shoot! Blobs stuck? Tap 🫨 Shake.</p>
+      <p class="small">★ <b>Rainbow</b> blobs match anything. <b>POP</b> bubbles pop the tiny blobs. Quick joins make a <b>Combo</b>!</p>
+      <canvas id="ladder"></canvas>
+      <button class="big" id="playHard">⭐ Play</button>
+      <div class="hint">Keep blobs below the dotted line. If one stays above it too long, the game ends.</div>
+      <button class="big green" id="playDaily">📅 Daily challenge</button>
+      <div class="hint" id="dailyHint"></div>
+      <button class="big alt" id="playEasy">🌈 Practice</button>
+      <div class="hint">No game over. Blobs that pile too high just pop away.</div>
+      <div class="hint" id="cardsHint"></div>
+      <div class="hint ver" id="verTitle"></div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="styleScreen">
+    <div class="card">
+      <h2>🎨 Style</h2>
+      <div class="opt-title">Jar colors</div>
+      <p class="hint" style="text-align:left;margin-top:2px">Finish a challenge card to unlock each jar.</p>
+      <div class="opts" id="themeOpts"></div>
+      <div class="opt-title">Hats</div>
+      <p class="hint" style="text-align:left;margin-top:2px">Make bigger blobs to unlock hats.</p>
+      <div class="opts" id="hatOpts"></div>
+      <div class="opt-title">🃏 Challenge cards <span id="cardCount"></span></div>
+      <div id="cardList"></div>
+      <div class="opt-title">Voice</div><div class="opts" id="voiceOpts"></div>
+      <div class="opt-title">Music</div><div class="opts" id="musicOpts"></div>
+      <div class="opt-title">Break timer (for grown-ups)</div><div class="opts" id="timerOpts"></div>
+      <div class="opts"><button class="opt" id="replayTut">👆 Show me how to play</button></div>
+      <p class="hint hidden" id="iosHint">On iPhone or iPad, add this game to your Home Screen so scores, cards and saved jars are kept.</p>
+      <button class="big" id="styleDone">Done</button>
+      <div class="hint ver" id="verStyle"></div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="pauseScreen">
+    <div class="card stack">
+      <h2>⏸ Paused</h2>
+      <button class="big" id="resumeBtn">▶ Keep playing</button>
+      <button class="big soft" id="pauseNew">↻ New game</button>
+      <button class="big soft" id="pauseHome">🏠 Home</button>
+      <div class="hint">Your jar saves by itself, so you can always come back to it.</div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="breakScreen">
+    <div class="card">
+      <h2>🌟 Time for a break!</h2>
+      <p>Great playing! Your score: <b id="breakScore">0</b></p>
+      <button class="big alt" id="breakHold">Grown-ups: hold to keep playing</button>
+      <div class="hint">Press and hold for 2 seconds.</div>
+      <button class="big" id="breakEnd">All done</button>
+      <div class="hint">Your jar is saved for next time.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="overlay hidden" id="overScreen">
+    <div class="card">
+      <h2>Wow, what a jar!</h2>
+      <p>You scored<span class="score-big" id="finalScore">0</span></p>
+      <p>Biggest blob you made: <b id="biggest">2</b></p>
+      <p id="newBest" class="hidden">🎉 New best score!</p>
+      <p id="newCardsLine" class="hidden"></p>
+      <p id="dailyResult" class="hidden"></p>
+      <button class="big" id="again">Play again</button>
+      <div class="hint"></div>
+      <button class="big alt" id="toEasy">🌈 Try Practice mode</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <button id="pauseBtn" aria-label="Pause">⏸</button>
+  <button id="shakeBtn" aria-label="Shake the jar">🫨 Shake</button>
+  <button id="soundBtn" aria-label="Sound on">🔊</button>
+  <button id="styleBtn" aria-label="Jars, hats, challenge cards and settings">🎨 Style</button>
+</footer>
+
+<script>
+(()=>{
+'use strict';
+// version: bump this with every release, and match it in sw.js and CHANGELOG.txt
+const VERSION='2.1.0',BUILD='2026-12-11';
+const TAU=Math.PI*2;
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const store={
+  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,String(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const reduceMotion=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const isApple=/iP(hone|ad|od)/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const FONT='ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",sans-serif';
+
+// ---------- the jar, in world units (the canvas is scaled to fit the screen) ----------
+// Waiting blobs float on a cloud at the top of the jar. Tall screens get a tall jar, wide screens a wide one.
+let W=400,H=640,L=14,R=386,TOP=10,FLOOR=626,CLOUD_Y=62,DANGER=130,land=null,grace=0;
+const CLOUD_MAX=4,CLOUD_DOUBLES=2;
+// jelly physics: every blob is a ring of points that is pulled back toward a circle (shape matching)
+// and pushed out to keep its size (pressure), so blobs squash, bulge and squeeze like real jelly
+const G=1400,HSTEP=1/240,KSHAPE=0.05,KPRESS=0.6,JELLY_DAMP=0.988,AIR_DAMP=0.99995,MAXCORR=3,FRICTION=0.12;
+const SPMIN=230,SPMAX=980,PULL=380,DANGER_LIMIT=5;
+
+const LEVEL_C=['#ff8fb1','#ffa45c','#ffd84d','#7ddc6f','#4fd1d9','#5b9dff','#a77bff','#f472d0','#ff5f6d','#ffc53d'];
+// sizes past the top one keep the biggest size but get new colors, so numbers can keep doubling
+const EXTRA_C=['#ff9f1c','#2ec4b6','#e63946','#8338ec','#3a86ff','#fb5607','#06d6a0','#ef476f','#118ab2','#ffbe0b'];
+const MAX=9,LVCAP=19;
+// each size is 1.28x wider than the last, so a joined blob takes less room than the two it came from
+const RAD=(lv,sp)=>sp?20:Math.min(13*Math.pow(1.28,lv),88);
+const LVC=lv=>lv<=MAX?LEVEL_C[lv]:EXTRA_C[(lv-MAX-1)%EXTRA_C.length];
+const PTS=lv=>2**(lv+1);
+
+const AGES={
+  little:{name:'Little ones (3–5)',label:lv=>String(lv+1)},
+  double:{name:'Doubling (6–8)',label:lv=>String(2**(lv+1))},
+  times:{name:'Times tables (7–10)',label:lv=>String(table*(lv+1))}
+};
+let age=store.get('blobbleJarAge','double'); if(age==='skip') age='times'; if(!AGES[age]) age='double';
+let table=parseInt(store.get('blobbleJarTable','3'),10); if(!(table>=2&&table<=10)) table=3;
+const label=lv=>AGES[age].label(lv);
+const SHAPES=['circle','triangle','square','star','heart','diamond','pentagon','hexagon','oval','rectangle'];
+const COLOR_NAMES=['pink','orange','yellow','green','aqua','blue','purple','magenta','red','gold'];
+const SH=lv=>SHAPES[lv%10];
+const colorName=lv=>lv<=9?COLOR_NAMES[lv]:'sparkly';
+
+// ---------- challenge cards: each one asks for a different way of playing and unlocks a jar color ----------
+const CARDS=[
+  {id:'first',name:'First join',desc:()=>'Join two matching blobs.'},
+  {id:'cloud2',name:'Cloud builder',desc:()=>'Grow one blob 2 times up on the cloud.'},
+  {id:'bullseye',name:'Bullseye',desc:()=>'Shoot a blob straight into its match, before it touches anything else.'},
+  {id:'combo4',name:'Combo ×4',desc:()=>'Make 4 quick joins in a row.'},
+  {id:'air',name:'Air join',desc:()=>'Make a new blob in mid-air. Try shooting at a match on the cloud!'},
+  {id:'four',name:'Four of a kind',desc:()=>'Have four blobs with the same number ('+label(3)+' or bigger) in the jar at once.'},
+  {id:'rainbow',name:'Rainbow helper',desc:()=>'Use a ★ rainbow blob to grow a '+label(5)+' or bigger.'},
+  {id:'lonely',name:'Lonely giant',desc:()=>'Have just one blob in the jar, and make it '+label(5)+' or bigger.'},
+  {id:'crowd',name:'Busy jar',desc:()=>'Have 15 blobs in the jar at the same time.'},
+  {id:'big',name:'Big blob',desc:()=>'Make a '+label(8)+'.'},
+  {id:'giant',name:'Giant blob',desc:()=>'Make a '+label(10)+'.'}
+];
+const THEMES=[
+  {id:'classic',name:'Classic'},
+  {id:'mint',name:'🌿 Mint',card:'first',jar:'#e9fbf3',edge:'#6fcf9f'},
+  {id:'sky',name:'☁️ Sky',card:'cloud2',jar:'#e7f3ff',edge:'#7fb8ef'},
+  {id:'peach',name:'🍑 Peach',card:'bullseye',jar:'#fff1e7',edge:'#f0a77a'},
+  {id:'lemon',name:'🍋 Lemon',card:'combo4',jar:'#fffbe3',edge:'#e2c544'},
+  {id:'ocean',name:'🐠 Ocean',card:'air',jar:'#dff4ff',edge:'#5fb8e6',deco:'bubbles'},
+  {id:'lavender',name:'💜 Lavender',card:'four',jar:'#f4eeff',edge:'#a98be6'},
+  {id:'candy',name:'🍬 Candy',card:'rainbow',jar:'#ffe9f4',edge:'#f08bbd',deco:'sprinkles'},
+  {id:'sunset',name:'🌅 Sunset',card:'lonely',jar:'#fff0e6',edge:'#f2876a',grad:['#ffe6cf','#ffd6e8']},
+  {id:'forest',name:'🌲 Forest',card:'crowd',jar:'#edf7e7',edge:'#5fa865',deco:'leaves'},
+  {id:'space',name:'🚀 Space',card:'big',jar:'#1b1f4a',edge:'#7f86ff',deco:'stars',dark:true},
+  {id:'rainbow',name:'🌈 Rainbow',card:'giant',jar:'#fffaf3',edge:'rainbow'}
+];
+// "need" = the biggest blob size you have ever made
+const HATS=[
+  {id:'none',name:'No hat',need:0},{id:'party',name:'🎉 Party hat',need:5},
+  {id:'bow',name:'🎀 Bow',need:7},{id:'flower',name:'🌼 Flower',need:8},{id:'tophat',name:'🎩 Top hat',need:10}
+];
+let bigBest=parseInt(store.get('blobbleJarBig','0'),10)||0;
+const cardsDone=new Set(String(store.get('blobbleJarCards','')).split(',').filter(id=>CARDS.some(c=>c.id===id)));
+if(bigBest>=8) cardsDone.add('big');
+if(bigBest>=10) cardsDone.add('giant');
+let voiceOn=store.get('blobbleJarVoice','1')==='1',musicOn=store.get('blobbleJarMusic','0')==='1',breakMin=parseInt(store.get('blobbleJarBreak','0'),10)||0;
+if(![0,10,15,20,30].includes(breakMin)) breakMin=0;
+let playTime=0,musicT=0,musicStep=3,tut=null,daily=false,dailyKey=null;
+let rndBase=Math.random,rndCount=0;
+const rnd=()=>{ rndCount++; return rndBase(); };
+function todayKey(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function seeded(str){
+  let h=1779033703^str.length;
+  for(let i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
+  return ()=>{ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); h^=h>>>16; return (h>>>0)/4294967296; };
+}
+let theme=store.get('blobbleJarTheme','classic'),hat=store.get('blobbleJarHat','none');
+{ const T=THEMES.find(t=>t.id===theme); if(!T||(T.card&&!cardsDone.has(T.card))) theme='classic'; }
+if(!HATS.some(h=>h.id===hat&&bigBest>=h.need)) hat='none';
+const themeObj=()=>THEMES.find(t=>t.id===theme)||THEMES[0];
+
+const cv=$('game'),ctx=cv.getContext('2d'),wrap=$('wrap'),nextCv=$('nextc');
+const scoreEl=$('score'),bestEl=$('best');
+
+let colors={};
+function readColors(){
+  const s=getComputedStyle(document.documentElement);
+  const g=(n,d)=>(s.getPropertyValue(n).trim()||d);
+  colors={jar:g('--jar','#fcfbff'),edge:g('--edge','#c2b0e6'),ink:g('--ink','#3b2a4a'),accent:g('--accent','#e0528f'),danger:g('--danger','#f2606e'),panel:g('--panel','#ffffff')};
+}
+
+// ---------- colour helpers ----------
+const shadeCache={};
+function shade(hex,amt){
+  const k=hex+amt; if(shadeCache[k]) return shadeCache[k];
+  let h=hex.replace('#',''); if(h.length===3) h=h.split('').map(c=>c+c).join('');
+  let r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+  const t=amt>0?255:0,p=Math.abs(amt);
+  r=Math.round(r+(t-r)*p); g=Math.round(g+(t-g)*p); b=Math.round(b+(t-b)*p);
+  return shadeCache[k]=`rgb(${r},${g},${b})`;
+}
+
+// ---------- sound (all generated, works offline) ----------
+let ac=null,muted=false,lastBump=0;
+function audio(){
+  if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ac=null; } }
+  if(ac&&ac.state!=='running'){ try{ ac.resume(); }catch(e){} }
+  return ac;
+}
+// iPhone/iPad only allow sound after a touch: play a silent blip on the first touch to unlock it
+// iPhone (iOS 17+): let game sounds play even when the phone's silent switch / silent mode is on
+try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+// wake the sound engine on every tap (iPhone can pause it after calls or switching apps)
+['touchend','click'].forEach(ev=>window.addEventListener(ev,()=>{ if(ac&&ac.state!=='running'){ try{ac.resume();}catch(e){} } },{passive:true}));
+let unlocked=false;
+function unlockAudio(){
+  if(unlocked) return; const a=audio(); if(!a) return;
+  try{ const b=a.createBuffer(1,1,22050),src=a.createBufferSource(); src.buffer=b; src.connect(a.destination); src.start(0); unlocked=true; }catch(e){}
+}
+['touchend','pointerup','click','keydown'].forEach(ev=>window.addEventListener(ev,unlockAudio,{passive:true}));
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ac&&ac.state!=='running'){ try{ac.resume();}catch(e){} } });
+// stop Safari from scrolling, zooming or showing the magnifier while playing
+['gesturestart','gesturechange','dblclick'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+function tone(f,dur,type='sine',vol=0.12,slide=1,delay=0){
+  if(muted) return; const a=audio(); if(!a) return;
+  try{
+    const t0=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t0);
+    if(slide!==1) o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),t0+dur);
+    g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(vol,t0+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0+dur+0.02);
+  }catch(e){}
+}
+function sPop(lv){const f=330*Math.pow(1.12,Math.min(lv,14)); tone(f,0.12,'triangle',0.12,1.6); tone(f*1.5,0.15,'sine',0.08,1.3,0.06);}
+const sSparkle=()=>{tone(880,0.1,'sine',0.05,1.5); tone(1320,0.1,'sine',0.04,1.2,0.07);};
+function sKing(){[523,659,784,1047].forEach((f,i)=>tone(f,0.22,'triangle',0.1,1,i*0.09));}
+const sOver=()=>{tone(392,0.3,'triangle',0.1,0.7); tone(294,0.45,'triangle',0.1,0.6,0.25);};
+function sSquish(sp){ const now=performance.now(); if(now-lastBump<90) return; lastBump=now; tone(110+Math.random()*50,0.08,'sine',Math.min(0.05,sp/16000),0.8); }
+
+// ---------- game state ----------
+let blobs=[],parts=[],texts=[],ghosts=[];
+let state='title',mode='hard',score=0,best=0,nxt={lv:0,sp:null},combo=0,lastMerge=-9,clock=0,paused=false;
+let drag=null,aiming=false,aimFrom=null,aimA=Math.PI/2,aimPow=0.45,aimCancel=false,aimPt=null,hover=null;
+let keyAim=0,keyPow=0,usedKeys=false,selId=null,lastSelX=200,spawnT=0,maxSeen=0,shake=0,dangerFlash=0;
+let deadCount=0,newCards=[],cardT=0,saveT=0,acc=0,tipT=0;
+let nextId=1;
+best=parseInt(store.get('blobbleJarBest','0'),10)||0;
+bestEl.textContent=best;
+
+// ---------- blobs ----------
+function makeBlob(x,y,lv,sp,opt){
+  opt=opt||{};
+  const R0=RAD(lv,sp);
+  const n=sp?14:clamp(Math.round(TAU*R0/8),12,28);
+  const rs=opt.rs||R0;
+  const b={id:nextId++,lv,sp:sp||null,n,R0,rs,pm:Math.PI*R0*R0/n,k:sp?0.08:KSHAPE,
+    px:new Float64Array(n),py:new Float64Array(n),ox:new Float64Array(n),oy:new Float64Array(n),
+    ca:new Float64Array(n),sa:new Float64Array(n),
+    x,y,vx:0,vy:0,minx:0,maxx:0,miny:0,maxy:0,
+    cloud:!!opt.cloud,dbl:opt.dbl||0,hold:null,glow:0,glowMax:1,pop:0,airT:0,flying:false,tc:false,
+    age:0,blink:1+Math.random()*3,blinkT:0,happy:0,danger:0,dead:false};
+  for(let i=0;i<n;i++){
+    const a=i*TAU/n; b.ca[i]=Math.cos(a); b.sa[i]=Math.sin(a);
+    b.px[i]=x+b.ca[i]*rs; b.py[i]=y+b.sa[i]*rs;
+  }
+  setVel(b,opt.vx||0,opt.vy||0);
+  centroid(b);
+  return b;
+}
+function setVel(b,vx,vy){ for(let i=0;i<b.n;i++){ b.ox[i]=b.px[i]-vx*HSTEP; b.oy[i]=b.py[i]-vy*HSTEP; } }
+function addVel(b,dvx,dvy){ const ex=dvx*HSTEP,ey=dvy*HSTEP; for(let i=0;i<b.n;i++){ b.ox[i]-=ex; b.oy[i]-=ey; } }
+function kick(b,amt){ for(let i=0;i<b.n;i++){ b.ox[i]-=b.ca[i]*amt; b.oy[i]-=b.sa[i]*amt; } }
+function kill(b){ if(!b.dead){ b.dead=true; deadCount++; } }
+function centroid(b){
+  const n=b.n,px=b.px,py=b.py,ox=b.ox,oy=b.oy;
+  let cx=0,cy=0,vx=0,vy=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let i=0;i<n;i++){
+    const x=px[i],y=py[i]; cx+=x; cy+=y; vx+=x-ox[i]; vy+=y-oy[i];
+    if(x<x0) x0=x; if(x>x1) x1=x; if(y<y0) y0=y; if(y>y1) y1=y;
+  }
+  b.x=cx/n; b.y=cy/n; b.vx=vx/n/HSTEP; b.vy=vy/n/HSTEP;
+  b.minx=x0-1; b.maxx=x1+1; b.miny=y0-1; b.maxy=y1+1;
+}
+
+function randItem(){
+  const r=rnd();
+  if(daily||maxSeen>=3){ if(r<0.05) return {lv:1,sp:'rainbow'}; if(r<0.085) return {lv:1,sp:'bubble'}; }
+  return {lv:randLevel(),sp:null};
+}
+function randLevel(){
+  const top=daily?3:Math.min(age==='little'?3:4,Math.max(2,maxSeen-1));
+  let t=0; const w=[];
+  for(let i=0;i<=top;i++){ const v=top+1-i; w.push(v); t+=v; }
+  let x=rnd()*t;
+  for(let i=0;i<w.length;i++){ x-=w[i]; if(x<0) return i; }
+  return 0;
+}
+
+// ---------- jelly physics ----------
+const tmpx=new Float64Array(32),tmpy=new Float64Array(32);
+function shapeMatch(b){
+  const n=b.n,px=b.px,py=b.py,ca=b.ca,sa=b.sa,r=b.rs,k=b.k;
+  let cx=0,cy=0;
+  for(let i=0;i<n;i++){ cx+=px[i]; cy+=py[i]; }
+  cx/=n; cy/=n;
+  // find how the blob has turned, then pull each point back toward its spot on a circle
+  let A=0,B=0;
+  for(let i=0;i<n;i++){ const qx=px[i]-cx,qy=py[i]-cy; A+=ca[i]*qx+sa[i]*qy; B+=ca[i]*qy-sa[i]*qx; }
+  const th=Math.atan2(B,A),c=Math.cos(th),s=Math.sin(th);
+  for(let i=0;i<n;i++){
+    const gx=cx+(ca[i]*c-sa[i]*s)*r,gy=cy+(ca[i]*s+sa[i]*c)*r;
+    px[i]+=(gx-px[i])*k; py[i]+=(gy-py[i])*k;
+  }
+  // pressure: keep the blob's size the same when it is squashed, so it bulges like jelly
+  let area=0,per=0;
+  for(let i=0,j=n-1;i<n;j=i++){ area+=px[j]*py[i]-px[i]*py[j]; per+=Math.hypot(px[i]-px[j],py[i]-py[j]); }
+  area*=0.5;
+  const A0=0.5*n*r*r*Math.sin(TAU/n);
+  const d=clamp((A0-area)/(per||1)*KPRESS,-2,2);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let i=0;i<n;i++){
+    const a=i===0?n-1:i-1,z=i===n-1?0:i+1;
+    const nx=py[z]-py[a],ny=px[a]-px[z],m=Math.hypot(nx,ny)||1;
+    tmpx[i]=nx/m*d; tmpy[i]=ny/m*d;
+  }
+  for(let i=0;i<n;i++){
+    const x=px[i]+=tmpx[i],y=py[i]+=tmpy[i];
+    if(x<x0) x0=x; if(x>x1) x1=x; if(y<y0) y0=y; if(y>y1) y1=y;
+  }
+  b.minx=x0-1; b.maxx=x1+1; b.miny=y0-1; b.maxy=y1+1;
+}
+
+// any point of blob a that ends up inside blob b is pushed back out to b's surface
+function pointsVsPoly(a,b){
+  const an=a.n,apx=a.px,apy=a.py,aox=a.ox,aoy=a.oy;
+  const bn=b.n,bx=b.px,by=b.py,box=b.ox,boy=b.oy;
+  const ia=1/a.pm,ib=1/b.pm,x0=b.minx,x1=b.maxx,y0=b.miny,y1=b.maxy;
+  let hit=false;
+  for(let i=0;i<an;i++){
+    const x=apx[i],y=apy[i];
+    if(x<x0||x>x1||y<y0||y>y1) continue;
+    let inside=false;
+    for(let j=0,k=bn-1;j<bn;k=j++){
+      const yj=by[j],yk=by[k];
+      if((yj>y)!==(yk>y)&&x<(bx[k]-bx[j])*(y-yj)/(yk-yj)+bx[j]) inside=!inside;
+    }
+    if(!inside) continue;
+    hit=true;
+    let bestD=1e18,bj=0,bt=0,qx=0,qy=0,tx=1,ty=0;
+    for(let j=0;j<bn;j++){
+      const k=j+1===bn?0:j+1,ex=bx[k]-bx[j],ey=by[k]-by[j],l2=ex*ex+ey*ey||1e-9;
+      let t=((x-bx[j])*ex+(y-by[j])*ey)/l2; t=t<0?0:t>1?1:t;
+      const cx=bx[j]+ex*t,cy=by[j]+ey*t,d2=(cx-x)*(cx-x)+(cy-y)*(cy-y);
+      if(d2<bestD){ bestD=d2; bj=j; bt=t; qx=cx; qy=cy; const l=Math.sqrt(l2); tx=ex/l; ty=ey/l; }
+    }
+    let dx=qx-x,dy=qy-y; const dl=Math.sqrt(bestD);
+    if(dl>MAXCORR){ dx*=MAXCORR/dl; dy*=MAXCORR/dl; }
+    const k=bj+1===bn?0:bj+1,t=bt,s=1-t;
+    const inv=1/(ia+ib*(s*s+t*t)),ma=ia*inv,mb=ib*inv;
+    apx[i]+=dx*ma; apy[i]+=dy*ma;
+    bx[bj]-=dx*mb*s; by[bj]-=dy*mb*s;
+    bx[k]-=dx*mb*t; by[k]-=dy*mb*t;
+    // a little friction along the surface so piles settle instead of sliding forever
+    const vax=apx[i]-aox[i],vay=apy[i]-aoy[i];
+    const vbx=s*(bx[bj]-box[bj])+t*(bx[k]-box[k]),vby=s*(by[bj]-boy[bj])+t*(by[k]-boy[k]);
+    const vt=((vax-vbx)*tx+(vay-vby)*ty)*FRICTION;
+    aox[i]+=tx*vt*ma; aoy[i]+=ty*vt*ma;
+    box[bj]-=tx*vt*mb*s; boy[bj]-=ty*vt*mb*s; box[k]-=tx*vt*mb*t; boy[k]-=ty*vt*mb*t;
+    const vn=Math.abs((vax-vbx)*ty-(vay-vby)*tx)/HSTEP;
+    if(vn>420&&state==='play') sSquish(vn);
+  }
+  return hit;
+}
+
+const popQueue=[];
+function walls(b){
+  const n=b.n,px=b.px,py=b.py,ox=b.ox,oy=b.oy;
+  const l=L+1,r=R-1,f=FLOOR-1,tp=TOP+1;
+  let touched=false,floor=false;
+  for(let i=0;i<n;i++){
+    if(px[i]<l){ const v=px[i]-ox[i]; px[i]=l; ox[i]=v<0?l+v*0.2:l; oy[i]=py[i]-(py[i]-oy[i])*0.96; touched=true; }
+    else if(px[i]>r){ const v=px[i]-ox[i]; px[i]=r; ox[i]=v>0?r+v*0.2:r; oy[i]=py[i]-(py[i]-oy[i])*0.96; touched=true; }
+    if(py[i]>f){ const v=py[i]-oy[i]; py[i]=f; oy[i]=v>0?f+v*0.2:f; ox[i]=px[i]-(px[i]-ox[i])*0.93; touched=true; floor=true; }
+    else if(py[i]<tp){ const v=py[i]-oy[i]; py[i]=tp; oy[i]=v<0?tp+v*0.2:tp; touched=true; }
+  }
+  if(touched){ b.tc=true; b.flying=false; }
+  if(floor&&b.sp==='bubble'&&!b.cloud&&b.age>0.08) popQueue.push(b);
+}
+
+const pairs=[];
+function substep(h){
+  const h2=h*h,t=clock;
+  for(const b of blobs){
+    let ax=0,ay=G;
+    if(b.cloud){
+      // cloud blobs float: a soft spring holds them at the cloud (or under your finger while dragging)
+      if(b.hold){ ax=(b.hold.x-b.x)*300-b.vx*26; ay=(b.hold.y-b.y)*300-b.vy*26; }
+      else{ const ty=CLOUD_Y+Math.sin(t*1.7+b.id*1.3)*3; ay=(ty-b.y)*45-b.vy*9; ax=-b.vx*1.2; }
+    }
+    const n=b.n,px=b.px,py=b.py,ox=b.ox,oy=b.oy;
+    let mx=0,my=0;
+    for(let i=0;i<n;i++){ mx+=px[i]-ox[i]; my+=py[i]-oy[i]; }
+    mx/=n; my/=n;
+    const fx=ax*h2,fy=ay*h2;
+    for(let i=0;i<n;i++){
+      // wobble fades a little each step, but the blob keeps its overall motion
+      const vx=(mx+(px[i]-ox[i]-mx)*JELLY_DAMP)*AIR_DAMP,vy=(my+(py[i]-oy[i]-my)*JELLY_DAMP)*AIR_DAMP;
+      ox[i]=px[i]; oy[i]=py[i];
+      px[i]+=vx+fx; py[i]+=vy+fy;
+    }
+    b.tc=false;
+  }
+  for(const b of blobs) shapeMatch(b);
+  pairs.length=0;
+  const nb=blobs.length;
+  for(let i=0;i<nb;i++){
+    const a=blobs[i];
+    for(let j=i+1;j<nb;j++){
+      const b=blobs[j];
+      if(a.maxx<b.minx||b.maxx<a.minx||a.maxy<b.miny||b.maxy<a.miny) continue;
+      const hitA=pointsVsPoly(a,b),hitB=pointsVsPoly(b,a);
+      if(hitA||hitB) pairs.push(a,b);
+    }
+  }
+  for(const b of blobs) walls(b);
+  for(const b of blobs) centroid(b);
+  handleContacts();
+  for(const b of blobs){
+    if(b.airT>0&&!b.dead){ if(b.tc) b.airT=0; else{ b.airT-=h; if(b.airT<=0){ b.airT=0; airJoin(b); } } }
+  }
+  if(deadCount){ blobs=blobs.filter(b=>!b.dead); deadCount=0; }
+}
+function physics(dt){
+  acc+=dt; let n=0;
+  while(acc>=HSTEP&&n<8){ substep(HSTEP); acc-=HSTEP; n++; }
+  if(n>=8) acc=0;
+}
+// matching numbers in the jar drift gently toward each other
+function attract(dt){
+  const n=blobs.length;
+  for(let i=0;i<n;i++){
+    const a=blobs[i]; if(a.cloud||a.sp||a.dead||a.glow>0) continue;
+    for(let j=i+1;j<n;j++){
+      const b=blobs[j]; if(b.cloud||b.sp||b.dead||b.lv!==a.lv||b.glow>0) continue;
+      const rg=(a.rs+b.rs)*1.6,dx=b.x-a.x,dy=b.y-a.y;
+      if(Math.abs(dx)>rg||Math.abs(dy)>rg) continue;
+      const d=Math.hypot(dx,dy); if(d>rg||d<1) continue;
+      const f=PULL*(1-d/rg)*dt,nx=dx/d,ny=dy/d;
+      addVel(a,nx*f,ny*f); addVel(b,-nx*f,-ny*f);
+    }
+  }
+}
+
+// ---------- joining ----------
+const canMerge=(a,b)=>a.glow<=0&&b.glow<=0&&a.age>0.04&&b.age>0.04&&state!=='over'&&!(a.cloud&&b.cloud&&Math.max(a.dbl,b.dbl)>=CLOUD_DOUBLES);
+function tipMaxed(){
+  if(clock-tipT<4) return; tipT=clock;
+  showToast('That one already grew 2 times. Shoot it into the jar! 🚀'); tone(200,0.15,'triangle',0.06);
+}
+function handleContacts(){
+  for(let k=0;k<pairs.length;k+=2){
+    const a=pairs[k],b=pairs[k+1];
+    if(a.dead||b.dead) continue;
+    a.tc=b.tc=true;
+    if(a.sp||b.sp){ handleSpecial(a,b); continue; }
+    if(a.lv===b.lv){
+      if(canMerge(a,b)){ doMerge(a,b); continue; }
+      if(a.glow>0||b.glow>0) continue;
+      if(a.cloud&&b.cloud&&(a.hold||b.hold)) tipMaxed();
+    }
+    a.flying=false; b.flying=false;
+  }
+  for(const b of popQueue) if(!b.dead) bubblePop(b);
+  popQueue.length=0;
+}
+function ghost(b,x,y){ ghosts.push({x:b.x,y:b.y,tx:x,ty:y,r:b.rs,c:LVC(b.lv),t:0}); }
+function doMerge(a,b){
+  kill(a); kill(b);
+  const wa=a.rs*a.rs,wb=b.rs*b.rs,tw=wa+wb;
+  const x=(a.x*wa+b.x*wb)/tw,y=(a.y*wa+b.y*wb)/tw,vx=(a.vx*wa+b.vx*wb)/tw,vy=(a.vy*wa+b.vy*wb)/tw;
+  const lv=a.lv,cloud=a.cloud&&b.cloud,hit=!cloud&&(a.flying||b.flying);
+  ghost(a,x,y); ghost(b,x,y);
+  if(aiming&&(aimFrom===a||aimFrom===b)){ aiming=false; aimFrom=null; }
+  if(drag&&(drag.b===a||drag.b===b)) drag=null;
+  if(lv>=LVCAP){ addScore(PTS(lv+1),x,y); confetti(x,y,40); sKing(); comboHit(x,y,PTS(lv+1)); return; }
+  const nb=makeBlob(x,y,lv+1,null,{cloud,dbl:cloud?Math.max(a.dbl,b.dbl)+1:0,rs:Math.max(a.rs,b.rs),vx,vy:cloud?vy*0.3:vy-60});
+  // a freshly joined blob shimmers for a moment and can't join again until the shimmer fades
+  nb.glow=nb.glowMax=0.3+0.05*(lv+1); nb.happy=1.3;
+  kick(nb,nb.rs*0.01);
+  if(!cloud) nb.airT=0.3;
+  blobs.push(nb);
+  if(cloud&&(selId===a.id||selId===b.id||!selBlob())) selId=nb.id;
+  noteBig(lv+1);
+  addScore(PTS(lv+1),x,y); showMath(lv+1,x,y,cloud); comboHit(x,y,PTS(lv+1));
+  burst(x,y,LVC(lv+1),6+Math.min(lv,10)*2);
+  sPop(lv+1); announce(lv+1,x,y);
+  if(lv+1>=MAX){ sKing(); confetti(x,y,30); }
+  if(lv+1>=8&&!reduceMotion) shake=Math.min(6,lv-3);
+  if(state==='play'){
+    cardDone('first');
+    if(hit) cardDone('bullseye');
+    if(cloud&&nb.dbl>=CLOUD_DOUBLES) cardDone('cloud2');
+  }
+}
+function airJoin(b){
+  if(state!=='play'||b.cloud) return;
+  texts.push({x:b.x,y:b.y-b.rs-20,t:0,s:'✨ Air join!',big:true,life:1.2});
+  cardDone('air');
+}
+function bubblePop(bub){
+  kill(bub); let n=0;
+  for(const o of blobs){
+    if(!o.dead&&!o.sp&&!o.cloud&&o.lv<=1){ kill(o); n++; burst(o.x,o.y,LVC(o.lv),6); addScore(PTS(o.lv),o.x,o.y); }
+  }
+  burst(bub.x,bub.y,'#bfe9ff',18); sSparkle(); tone(300,0.25,'sine',0.1,3);
+  if(state==='play') texts.push({x:bub.x,y:bub.y-24,t:0,s:n?'POP ×'+n+'!':'POP!',big:true});
+}
+function handleSpecial(a,b){
+  const bub=a.sp==='bubble'?a:(b.sp==='bubble'?b:null);
+  if(bub){ if(!bub.cloud&&bub.age>0.08) bubblePop(bub); return; }
+  if(a.sp&&b.sp){
+    if(a.cloud&&b.cloud) return;
+    kill(a); kill(b); confetti((a.x+b.x)/2,(a.y+b.y)/2,20); sSparkle(); addScore(20,a.x,a.y); return;
+  }
+  const rb=a.sp?a:b,n=a.sp?b:a;
+  if(rb.age<0.05||n.glow>0) return;
+  if(n.cloud&&n.dbl>=CLOUD_DOUBLES){ if(rb.cloud&&(rb.hold||n.hold)) tipMaxed(); return; }
+  kill(rb);
+  if(n.cloud) n.dbl++;
+  if(selId===rb.id) selId=n.id;
+  if(drag&&drag.b===rb) drag=null;
+  if(aiming&&aimFrom===rb){ aiming=false; aimFrom=null; }
+  starBoost(n);
+}
+// the star doubles the blob it touches right where it sits, growing it from its
+// current size, so the blob (often the player's biggest) never vanishes
+function starBoost(n){
+  const old=n.lv;
+  confetti(n.x,n.y,16); sSparkle();
+  if(old>=LVCAP){ addScore(PTS(old),n.x,n.y); n.happy=1.5; return; }
+  const nl=old+1;
+  n.lv=nl; n.R0=RAD(nl); n.pm=Math.PI*n.R0*n.R0/n.n; n.happy=1.5;
+  n.glow=n.glowMax=0.3+0.05*nl; kick(n,n.rs*0.012);
+  noteBig(nl);
+  addScore(PTS(nl),n.x,n.y); showMath(nl,n.x,n.y); comboHit(n.x,n.y,PTS(nl));
+  if(state==='play') texts.push({x:n.x,y:n.y-62,t:0,s:'★ ×2!',big:true,life:1.4});
+  sPop(nl); announce(nl,n.x,n.y);
+  if(state==='play'&&old>=5) cardDone('rainbow');
+}
+
+function speak(t,important){
+  if(muted||!voiceOn||!('speechSynthesis' in window)) return;
+  try{ if(speechSynthesis.speaking&&!important) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=0.95; u.pitch=1.3; speechSynthesis.speak(u); }catch(e){}
+}
+function announce(lv,x,y){
+  if(age!=='little'||state!=='play') return;
+  const sh=SH(lv);
+  texts.push({x,y:y-90,t:0,s:sh[0].toUpperCase()+sh.slice(1)+'!',big:true,life:1.4});
+  speak(label(lv)+'! '+colorName(lv)+' '+sh+'!',true);
+}
+// show what happened in every join, worded so it matches what kids see
+function showMath(nl,x,y,imp){
+  if(state!=='play') return;
+  const a=label(nl-1); let s,say=null;
+  if(age==='double'){ s=a+' + '+a+' = '+label(nl); say=a+' plus '+a+' equals '+label(nl); }
+  else if(age==='times'){ s=table+' × '+(nl+1)+' = '+label(nl); say=table+' times '+(nl+1)+' equals '+label(nl); }
+  else { s=a+' ➜ '+label(nl)+'   one more!'; }
+  texts.push({x,y:y-30,t:0,s,math:true,life:1.7});
+  if(say) speak(say,imp||nl>=5);
+}
+function noteBig(lv){
+  if(state!=='play') return;
+  maxSeen=Math.max(maxSeen,lv); drawNext();
+  if(lv>=8) cardDone('big');
+  if(lv>=10) cardDone('giant');
+  if(lv>bigBest){
+    const old=bigBest; bigBest=lv; store.set('blobbleJarBig',lv);
+    for(const o of HATS) if(o.need>0&&old<o.need&&lv>=o.need){ showToast('🎁 New hat: '+o.name+'! Tap 🎨 Style'); sKing(); }
+  }
+}
+function cardDone(id){
+  if(state!=='play'||cardsDone.has(id)) return;
+  const c=CARDS.find(c=>c.id===id); if(!c) return;
+  cardsDone.add(id); store.set('blobbleJarCards',[...cardsDone].join(','));
+  newCards.push(c.name);
+  const th=THEMES.find(t=>t.card===id);
+  showToast('🃏 '+c.name+' done!'+(th?' New jar: '+th.name:''));
+  sKing();
+}
+function checkCards(){
+  let jar=0,reg=0,only=null; const cnt={};
+  for(const b of blobs){
+    if(b.dead||b.cloud) continue;
+    jar++;
+    if(b.sp) continue;
+    reg++; only=b;
+    if(b.lv>=3){ cnt[b.lv]=(cnt[b.lv]||0)+1; if(cnt[b.lv]>=4) cardDone('four'); }
+  }
+  if(jar>=15) cardDone('crowd');
+  if(jar===1&&reg===1&&only.lv>=5&&!only.flying&&only.age>0.5) cardDone('lonely');
+}
+function comboHit(x,y,base){
+  if(state!=='play') return;
+  combo=(clock-lastMerge<1.3)?combo+1:1; lastMerge=clock;
+  if(combo>=2){
+    addScore(Math.round(base*(combo-1)*0.5),x,y-60,'Combo ×'+combo+'!');
+    tone(520+Math.min(combo,8)*90,0.12,'square',0.04,1.4);
+  }
+  if(combo>=4) cardDone('combo4');
+}
+
+function showToast(msg,low){
+  const t=$('toast'); t.textContent=msg; t.classList.remove('hidden'); t.classList.toggle('low',!!low);
+  clearTimeout(showToast.h); showToast.h=setTimeout(()=>t.classList.add('hidden'),2800);
+}
+function addScore(p,x,y,lab){
+  if(state!=='play') return;
+  score+=p; scoreEl.textContent=score;
+  texts.push({x,y,t:0,s:lab||'+'+p,big:!!lab});
+  if(score>best){ best=score; bestEl.textContent=best; store.set('blobbleJarBest',best); }
+}
+
+// ---------- particles ----------
+function burst(x,y,col,n){
+  if(reduceMotion) n=Math.ceil(n/2);
+  for(let i=0;i<n;i++){
+    const a=Math.random()*TAU,s=70+Math.random()*200;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,life:0.45+Math.random()*0.45,max:1,col,sz:3+Math.random()*4,star:Math.random()<0.4});
+  }
+}
+function confetti(x,y,n){
+  if(reduceMotion) n=Math.ceil(n/2);
+  for(let i=0;i<n;i++){
+    const a=Math.random()*TAU,s=110+Math.random()*340;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-180,life:1+Math.random()*0.7,max:1.7,col:LEVEL_C[(Math.random()*LEVEL_C.length)|0],sz:4+Math.random()*5,star:Math.random()<0.6});
+  }
+}
+
+// ---------- the cloud ----------
+function cloudCount(){ let c=0; for(const b of blobs) if(b.cloud&&!b.dead) c++; return c; }
+function spawnCloud(initial){
+  const it=initial?{lv:randLevel(),sp:null}:nxt;
+  if(!initial) nxt=randItem();
+  const R0=RAD(it.lv,it.sp);
+  // drop the new blob where the cloud has the most room
+  let bestX=(L+R)/2,bestS=-1e9;
+  for(let k=0;k<=16;k++){
+    const x=L+R0+4+(R-L-2*R0-8)*k/16; let s=400;
+    for(const o of blobs) if(o.cloud&&!o.dead) s=Math.min(s,Math.abs(o.x-x)-o.rs-R0);
+    s-=Math.abs(x-(L+R)/2)*0.02;
+    if(s>bestS){ bestS=s; bestX=x; }
+  }
+  const b=makeBlob(bestX,CLOUD_Y-4,it.lv,it.sp,{cloud:true,rs:R0*0.35});
+  b.pop=1; blobs.push(b);
+  if(!initial) tone(520,0.06,'sine',0.04);
+  if(!selBlob()) selId=b.id;
+}
+function selBlob(){ for(const b of blobs) if(b.id===selId&&b.cloud&&!b.dead) return b; return null; }
+function pickSel(){
+  let bst=null,bd=1e9;
+  for(const b of blobs){ if(!b.cloud||b.dead) continue; const d=Math.abs(b.x-lastSelX); if(d<bd){ bd=d; bst=b; } }
+  selId=bst?bst.id:null; return bst;
+}
+const getSel=()=>selBlob()||pickSel();
+function selectBlob(b){ if(b.id!==selId){ selId=b.id; tone(660,0.05,'sine',0.05); } lastSelX=b.x; }
+const canPair=(a,b)=>{
+  if(!a||!b||a===b||a.sp==='bubble'||b.sp==='bubble'||(a.sp&&b.sp)) return false;
+  if(a.sp||b.sp){ const n=a.sp?b:a; return n.dbl<CLOUD_DOUBLES; }
+  return a.lv===b.lv&&Math.max(a.dbl,b.dbl)<CLOUD_DOUBLES;
+};
+function shootFrom(b,ang,sp){
+  if(!b||b.dead||!b.cloud||state!=='play'||!isFinite(ang)||!isFinite(sp)) return;
+  const pow=clamp((sp-SPMIN)/(SPMAX-SPMIN),0,1);
+  b.cloud=false; b.hold=null; b.age=0; b.flying=true; b.dbl=0; b.danger=0;
+  setVel(b,Math.cos(ang)*sp,Math.sin(ang)*sp);
+  spawnT=Math.max(spawnT,0.5);
+  lastSelX=b.x; if(selId===b.id) selId=null; pickSel();
+  tone(170+pow*120,0.2,'sine',0.12,2.4);
+  saveT=Math.min(saveT,0.4);
+}
+
+// ---------- update ----------
+function update(dt){
+  if(state==='play'){
+    playTime+=dt;
+    if(breakMin&&playTime>breakMin*60){ playTime=0; paused=true; aiming=false; drag=null; saveSession(); $('breakScore').textContent=score; $('breakScreen').classList.remove('hidden'); return; }
+    if(musicOn&&!muted){
+      musicT-=dt;
+      if(musicT<=0){
+        const notes=[262,294,330,392,440,523,587,659];
+        musicStep=clamp(musicStep+[-2,-1,1,2][(Math.random()*4)|0],0,notes.length-1);
+        tone(notes[musicStep],0.5,'sine',0.03); if(Math.random()<.3) tone(notes[musicStep]/2,0.9,'triangle',0.02);
+        musicT=0.45;
+      }
+    }
+  }
+  clock+=dt; grace=Math.max(0,grace-dt);
+  if(keyAim) aimA=clamp(aimA+keyAim*dt*1.6,0.06,Math.PI-0.06);
+  if(keyPow) aimPow=clamp(aimPow+keyPow*dt*0.9,0,1);
+  if(state==='play'){
+    if(cloudCount()<CLOUD_MAX){ spawnT-=dt; if(spawnT<=0){ spawnCloud(false); spawnT=0.35; } }
+  }
+  attract(dt);
+  physics(dt);
+  let anyDanger=false;
+  for(const b of blobs){
+    if(b.dead) continue;
+    if(!isFinite(b.x)||!isFinite(b.y)){ kill(b); continue; }
+    b.age+=dt; b.glow=Math.max(0,b.glow-dt); b.pop=Math.max(0,b.pop-dt*3); b.happy=Math.max(0,b.happy-dt);
+    if(b.rs!==b.R0){ b.rs+=(b.R0-b.rs)*Math.min(1,dt*9); if(Math.abs(b.R0-b.rs)<0.05) b.rs=b.R0; }
+    b.blink-=dt; if(b.blink<0){ b.blinkT=0.13; b.blink=2+Math.random()*3; }
+    b.blinkT=Math.max(0,b.blinkT-dt);
+    if(state==='play'&&!b.cloud&&grace<=0&&b.age>1.2&&b.miny<DANGER) b.danger+=dt;
+    else b.danger=Math.max(0,b.danger-dt*2);
+    if(b.danger>0.4) anyDanger=true;
+    if(state==='play'&&b.danger>DANGER_LIMIT){
+      if(mode==='easy'){ kill(b); burst(b.x,b.y,LVC(b.lv),12); sSparkle(); }
+      else { gameOver(); break; }
+    }
+  }
+  if(deadCount){ blobs=blobs.filter(b=>!b.dead); deadCount=0; }
+  dangerFlash=anyDanger?dangerFlash+dt:0;
+  for(const p of parts){ p.vy+=600*dt; p.vx*=0.99; p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt; }
+  parts=parts.filter(p=>p.life>0);
+  for(const t of texts) t.t+=dt;
+  texts=texts.filter(t=>t.t<(t.life||1));
+  for(const g of ghosts) g.t+=dt;
+  ghosts=ghosts.filter(g=>g.t<0.16);
+  shake=Math.max(0,shake-dt*25);
+  if(state==='play'){
+    cardT-=dt; if(cardT<=0){ cardT=0.3; checkCards(); }
+    saveT-=dt; if(saveT<=0){ saveT=1; saveSession(); }
+  }
+}
+
+// ---------- drawing ----------
+function blobPath(c,b,scale){
+  const n=b.n,px=b.px,py=b.py,cx=b.x,cy=b.y;
+  c.beginPath();
+  let lx=cx+(px[n-1]-cx)*scale,ly=cy+(py[n-1]-cy)*scale;
+  let x0=cx+(px[0]-cx)*scale,y0=cy+(py[0]-cy)*scale;
+  c.moveTo((lx+x0)/2,(ly+y0)/2);
+  for(let i=0;i<n;i++){
+    const j=i+1===n?0:i+1;
+    const xi=cx+(px[i]-cx)*scale,yi=cy+(py[i]-cy)*scale,xj=cx+(px[j]-cx)*scale,yj=cy+(py[j]-cy)*scale;
+    c.quadraticCurveTo(xi,yi,(xi+xj)/2,(yi+yj)/2);
+  }
+  c.closePath();
+}
+
+function shapePath(c,k,x,y,s){
+  c.beginPath();
+  const poly=(n,rot,r,dy=0)=>{ for(let i=0;i<n;i++){ const a=rot+i*TAU/n; c.lineTo(x+Math.cos(a)*r,y+dy+Math.sin(a)*r); } c.closePath(); };
+  switch(k){
+    case 'circle': c.arc(x,y,s,0,TAU); break;
+    case 'oval': c.ellipse(x,y,s*1.2,s*.78,0,0,TAU); break;
+    case 'square': c.rect(x-s*.88,y-s*.88,s*1.76,s*1.76); break;
+    case 'rectangle': c.rect(x-s*1.25,y-s*.72,s*2.5,s*1.44); break;
+    case 'triangle': poly(3,-Math.PI/2,s*1.25,s*.2); break;
+    case 'diamond': poly(4,-Math.PI/2,s*1.15); break;
+    case 'pentagon': poly(5,-Math.PI/2,s*1.08); break;
+    case 'hexagon': poly(6,0,s*1.05); break;
+    case 'star': for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5,r=i%2?s*.55:s*1.22; c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r); } c.closePath(); break;
+    case 'heart':
+      c.moveTo(x,y+s*1.0);
+      c.bezierCurveTo(x-s*1.6,y-s*.1,x-s*.65,y-s*1.3,x,y-s*.45);
+      c.bezierCurveTo(x+s*.65,y-s*1.3,x+s*1.6,y-s*.1,x,y+s*1.0); c.closePath(); break;
+  }
+}
+function drawHat(c,k,x,y,R){
+  const top=y-R*.9; c.save(); c.lineWidth=Math.max(1.2,R*.04); c.lineJoin='round';
+  if(k==='party'){
+    const hx=x+R*.2,w=R*.5,h=R*.72;
+    c.fillStyle='#5b9dff'; c.strokeStyle='#2c5fb8';
+    c.beginPath(); c.moveTo(hx-w/2,top+R*.1); c.lineTo(hx+w/2,top+R*.1); c.lineTo(hx+R*.06,top-h); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#ffd84d'; c.beginPath(); c.arc(hx-R*.02,top-R*.18,R*.06,0,TAU); c.arc(hx+R*.04,top-R*.42,R*.05,0,TAU); c.fill();
+    c.fillStyle='#ff5f6d'; c.beginPath(); c.arc(hx+R*.06,top-h,R*.09,0,TAU); c.fill();
+  }else if(k==='bow'){
+    const by=top+R*.08; c.fillStyle='#ff5f6d'; c.strokeStyle='#b8303c';
+    for(const s of [-1,1]){ c.beginPath(); c.moveTo(x,by); c.lineTo(x+s*R*.38,by-R*.2); c.lineTo(x+s*R*.38,by+R*.2); c.closePath(); c.fill(); c.stroke(); }
+    c.beginPath(); c.arc(x,by,R*.09,0,TAU); c.fill(); c.stroke();
+  }else if(k==='flower'){
+    const fx=x-R*.48,fy=top+R*.22; c.fillStyle='#fff'; c.strokeStyle='#e88ab8';
+    for(let i=0;i<5;i++){ const a=i*TAU/5; c.beginPath(); c.arc(fx+Math.cos(a)*R*.14,fy+Math.sin(a)*R*.14,R*.12,0,TAU); c.fill(); c.stroke(); }
+    c.fillStyle='#ffd84d'; c.beginPath(); c.arc(fx,fy,R*.09,0,TAU); c.fill();
+  }else if(k==='tophat'){
+    c.fillStyle='#2b1d38';
+    c.beginPath(); c.ellipse(x,top+R*.06,R*.46,R*.1,0,0,TAU); c.fill();
+    c.fillRect(x-R*.28,top-R*.52,R*.56,R*.58);
+    c.fillStyle='#ff5f6d'; c.fillRect(x-R*.28,top-R*.08,R*.56,R*.1);
+  }
+  c.restore();
+}
+
+// b: a jelly blob to draw its real squished outline, or null to draw a plain round one
+function drawBlob(c,x,y,Rv,b,lv,f){
+  const sp=f.sp,col=sp==='rainbow'?'#a77bff':sp==='bubble'?'#7cc8f0':LVC(lv);
+  if(b) blobPath(c,b,1.03); else { c.beginPath(); c.arc(x,y,Rv,0,TAU); }
+  if(sp==='rainbow'){
+    const g=c.createLinearGradient(x-Rv,y-Rv,x+Rv,y+Rv);
+    ['#ff5f6d','#ffa45c','#ffd84d','#7ddc6f','#4fd1d9','#5b9dff','#a77bff'].forEach((cc,i,a)=>g.addColorStop(i/(a.length-1),cc));
+    c.fillStyle=g;
+  }else if(sp==='bubble'){
+    const g=c.createRadialGradient(x-Rv*.3,y-Rv*.3,Rv*.1,x,y,Rv*1.1);
+    g.addColorStop(0,'rgba(255,255,255,.85)'); g.addColorStop(.6,'rgba(190,235,255,.55)'); g.addColorStop(1,'rgba(120,200,255,.7)');
+    c.fillStyle=g;
+  }else{
+    const g=c.createRadialGradient(x-Rv*.35,y-Rv*.4,Rv*.1,x,y,Rv*1.15);
+    g.addColorStop(0,shade(col,.42)); g.addColorStop(.55,col); g.addColorStop(1,shade(col,-.16));
+    c.fillStyle=g;
+  }
+  c.fill();
+  c.lineWidth=Math.max(1.4,Rv*.055); c.strokeStyle=shade(col,-.32); c.lineJoin='round'; c.stroke();
+  c.fillStyle='rgba(255,255,255,.5)';
+  c.beginPath(); c.ellipse(x-Rv*.4,y-Rv*.45,Rv*.2,Rv*.11,-.6,0,TAU); c.fill();
+
+  const dark='#2b1d38',small=Rv<24,num=sp==='rainbow'?'★':sp==='bubble'?'POP':label(lv),useShape=age==='little'&&!sp;
+  if(!small){
+    const ex=Rv*.3,ey=y-Rv*.3,er=Math.max(1.6,Rv*.14);
+    if(f.blink||f.happy){
+      c.strokeStyle=dark; c.lineWidth=Math.max(1.2,Rv*.06); c.lineCap='round';
+      for(const s of [-1,1]){ c.beginPath(); c.arc(x+s*ex,ey+er*.3,er*.75,Math.PI*1.15,Math.PI*1.85); c.stroke(); }
+    }else{
+      for(const s of [-1,1]){
+        c.fillStyle='#fff'; c.beginPath(); c.arc(x+s*ex,ey,er,0,TAU); c.fill();
+        c.fillStyle=dark; c.beginPath(); c.arc(x+s*ex+f.lx*er*.4,ey+f.ly*er*.4,er*.55,0,TAU); c.fill();
+        c.fillStyle='#fff'; c.beginPath(); c.arc(x+s*ex+f.lx*er*.4-er*.18,ey+f.ly*er*.4-er*.2,er*.18,0,TAU); c.fill();
+      }
+    }
+    c.fillStyle='rgba(255,110,150,.3)';
+    for(const s of [-1,1]){ c.beginPath(); c.ellipse(x+s*Rv*.55,y-Rv*.1,Rv*.1,Rv*.07,0,0,TAU); c.fill(); }
+    const my=y-Rv*.1;
+    if(f.worried){
+      c.fillStyle=dark; c.beginPath(); c.ellipse(x,my+Rv*.04,Rv*.06,Rv*.075,0,0,TAU); c.fill();
+    }else if(f.happy){
+      c.fillStyle=dark; c.beginPath(); c.arc(x,my,Rv*.13,0,Math.PI); c.closePath(); c.fill();
+    }else{
+      c.strokeStyle=dark; c.lineWidth=Math.max(1.2,Rv*.05); c.lineCap='round';
+      c.beginPath(); c.arc(x,my-Rv*.03,Rv*.11,Math.PI*.15,Math.PI*.85); c.stroke();
+    }
+  }
+  const len=num.length;
+  const ny=small?y+Rv*.05:y+Rv*.36;
+  c.textAlign='center'; c.textBaseline='middle'; c.lineJoin='round';
+  if(useShape){
+    const ss=small?Rv*.62:Rv*.36;
+    shapePath(c,SH(lv),x,ny,ss);
+    c.fillStyle='#fff'; c.fill(); c.lineWidth=Math.max(1.5,ss*.14); c.strokeStyle=shade(col,-.45); c.stroke();
+    const fs=ss*(len>1?0.95:1.2);
+    c.font=`900 ${fs}px ${FONT}`;
+    c.fillStyle=shade(col,-.55); c.fillText(num,x,ny+(SH(lv)==='triangle'?ss*.2:SH(lv)==='heart'?-ss*.05:0));
+  }else{
+    const fs=small?Rv*Math.min(1.05,2.3/len):Rv*Math.min(0.6,1.75/len);
+    c.font=`900 ${fs}px ${FONT}`;
+    c.lineWidth=Math.max(2,fs*.2); c.strokeStyle=shade(col,-.5); c.strokeText(num,x,ny);
+    c.fillStyle='#fff'; c.fillText(num,x,ny);
+    if(age==='times'&&!sp&&!small&&Rv>=33){
+      c.font=`800 ${Rv*.17}px ${FONT}`;
+      c.fillStyle='rgba(255,255,255,.92)'; c.fillText(table+'×'+(lv+1),x,y+Rv*.74);
+    }
+  }
+  if(!sp&&lv<MAX&&hat!=='none'&&Rv>=18) drawHat(c,hat,x,y,Rv);
+  if(!sp&&lv>=MAX){
+    const top=y-Rv*.98,cw=Rv*.55;
+    c.fillStyle='#fff3a6'; c.strokeStyle='#c48a00'; c.lineWidth=Math.max(1.5,Rv*.04);
+    c.beginPath();
+    c.moveTo(x-cw/2,top); c.lineTo(x-cw/2,top-cw*.5); c.lineTo(x-cw/4,top-cw*.25);
+    c.lineTo(x,top-cw*.6); c.lineTo(x+cw/4,top-cw*.25); c.lineTo(x+cw/2,top-cw*.5); c.lineTo(x+cw/2,top);
+    c.closePath(); c.fill(); c.stroke();
+  }
+}
+
+function roundRectPath(c,x,y,w,h,r){
+  c.beginPath(); c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.arcTo(x+w,y,x+w,y+r,r);
+  c.lineTo(x+w,y+h-r); c.arcTo(x+w,y+h,x+w-r,y+h,r); c.lineTo(x+r,y+h);
+  c.arcTo(x,y+h,x,y+h-r,r); c.lineTo(x,y+r); c.arcTo(x,y,x+r,y,r); c.closePath();
+}
+function drawStar(c,x,y,r){
+  c.beginPath();
+  for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5,rad=i%2?r*.45:r; c.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad); }
+  c.closePath(); c.fill();
+}
+const RAINBOW=['#ff5f6d','#ffa45c','#ffd84d','#7ddc6f','#4fd1d9','#5b9dff','#a77bff'];
+
+function drawCloud(J){
+  ctx.save();
+  roundRectPath(ctx,L,TOP,R-L,FLOOR-TOP,26); ctx.clip();
+  const g=ctx.createLinearGradient(0,TOP,0,DANGER);
+  g.addColorStop(0,J.dark?'rgba(255,255,255,.16)':'rgba(255,255,255,.95)'); g.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=g; ctx.fillRect(L,TOP,R-L,DANGER-TOP);
+  ctx.fillStyle=J.dark?'rgba(255,255,255,.1)':'rgba(255,255,255,.7)';
+  for(let x=L+6,i=0;x<R+20;x+=30,i++){
+    const yy=CLOUD_Y+30+Math.sin(i*1.9+clock*0.5)*3,r=16+(i*7%5)*2;
+    ctx.beginPath(); ctx.arc(x,yy,r,0,TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawAim(b,ang,sp,pow,pt,ink){
+  const vx=Math.cos(ang)*sp,vy=Math.sin(ang)*sp;
+  ctx.fillStyle=ink;
+  let shown=0;
+  for(let i=1;i<80&&shown<34;i++){
+    const t=i/40,x=b.x+vx*t,y=b.y+vy*t+0.5*G*t*t;
+    if(x<L||x>R||y>FLOOR) break;
+    if(Math.hypot(x-b.x,y-b.y)<b.rs+4) continue;
+    ctx.globalAlpha=.55*(1-shown/40); ctx.beginPath(); ctx.arc(x,y,3.4,0,TAU); ctx.fill(); shown++;
+  }
+  ctx.globalAlpha=1;
+  ctx.save(); ctx.lineCap='round';
+  const col=pow<0.4?'#38c172':pow<0.75?'#ffb020':'#ff5f6d';
+  ctx.lineWidth=5; ctx.strokeStyle=col;
+  ctx.beginPath(); ctx.arc(b.x,b.y,b.rs+9,-Math.PI/2,-Math.PI/2+TAU*Math.max(0.05,pow)); ctx.stroke();
+  if(pt){
+    // target ring right under the finger
+    ctx.lineWidth=3; ctx.globalAlpha=.85;
+    ctx.beginPath(); ctx.arc(pt.x,pt.y,14,0,TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(pt.x,pt.y,3,0,TAU); ctx.fillStyle=col; ctx.fill();
+    ctx.globalAlpha=1;
+    const lab=pow<0.34?'🐢 gentle':pow<0.7?'🙂 medium':'💪 fast';
+    ctx.font=`900 17px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    const tx=clamp(pt.x,L+50,R-50),ty=pt.y+40>FLOOR-14?pt.y-40:pt.y+40;
+    ctx.lineWidth=4; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.strokeText(lab,tx,ty);
+    ctx.fillStyle='#3b2a4a'; ctx.fillText(lab,tx,ty);
+  }
+  ctx.restore();
+}
+function drawOne(b,lp,J){
+  let lx=lp.x-b.x,ly=lp.y-b.y; const m=Math.hypot(lx,ly)||1; lx/=m; ly/=m;
+  const isSel=state==='play'&&b.cloud&&b.id===selId;
+  if(b.cloud&&state==='play'){
+    let pair=false;
+    for(const o of blobs) if(o.cloud&&!o.dead&&canPair(b,o)){ pair=true; break; }
+    if(pair){
+      ctx.save(); ctx.strokeStyle='#38c172'; ctx.lineWidth=3; ctx.globalAlpha=.5+.35*Math.sin(clock*5);
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.rs+4,0,TAU); ctx.stroke(); ctx.restore();
+    }
+    if(isSel){
+      ctx.save(); ctx.strokeStyle=colors.accent; ctx.lineWidth=3.5; ctx.setLineDash([8,6]); ctx.lineDashOffset=-clock*20;
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.rs+7,0,TAU); ctx.stroke(); ctx.restore();
+    }
+  }
+  const sc=1+b.pop*.25;
+  if(sc!==1){ ctx.save(); ctx.translate(b.x,b.y); ctx.scale(sc,sc); ctx.translate(-b.x,-b.y); }
+  drawBlob(ctx,b.x,b.y,b.rs,b,b.lv,{lx,ly,blink:b.blinkT>0,happy:b.happy>0||b.pop>0,worried:b.danger>0.3,sp:b.sp});
+  if(sc!==1) ctx.restore();
+  if(b.glow>0){
+    ctx.save(); blobPath(ctx,b,1.1);
+    ctx.globalAlpha=0.85*(b.glow/b.glowMax)*(0.65+0.35*Math.sin(clock*32));
+    ctx.strokeStyle='#fff'; ctx.lineWidth=4; ctx.stroke(); ctx.restore();
+  }
+  if(b.cloud&&!b.sp&&state==='play'){
+    for(let k=0;k<CLOUD_DOUBLES;k++){
+      const px=b.x+(k-(CLOUD_DOUBLES-1)/2)*11,py=b.maxy+7;
+      ctx.beginPath(); ctx.arc(px,py,3.6,0,TAU);
+      if(k<CLOUD_DOUBLES-b.dbl){ ctx.fillStyle='#38c172'; ctx.fill(); }
+      else { ctx.strokeStyle=J.edge==='rainbow'?colors.edge:J.edge; ctx.lineWidth=1.5; ctx.stroke(); }
+    }
+  }
+  if(b.danger>0.3&&state==='play'){
+    ctx.save(); ctx.strokeStyle=colors.danger; ctx.lineWidth=4; ctx.lineCap='round';
+    ctx.beginPath(); ctx.arc(b.x,b.y,b.rs+6,-Math.PI/2,-Math.PI/2+TAU*Math.max(0,1-b.danger/DANGER_LIMIT)); ctx.stroke(); ctx.restore();
+  }
+}
+
+function draw(){
+  ctx.save();
+  ctx.clearRect(0,0,W,H);
+  if(shake>0) ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  const T=themeObj();
+  const J={jar:T.jar||colors.jar,edge:T.edge||colors.edge,ink:T.dark?'#f6eefe':colors.ink,dark:!!T.dark};
+  // jar
+  if(T.grad){ const g=ctx.createLinearGradient(0,TOP,0,FLOOR); g.addColorStop(0,T.grad[0]); g.addColorStop(1,T.grad[1]); ctx.fillStyle=g; }
+  else ctx.fillStyle=J.jar;
+  roundRectPath(ctx,L,TOP,R-L,FLOOR-TOP,26); ctx.fill();
+  if(T.deco) drawDeco(T);
+  drawCloud(J);
+  let edge=J.edge;
+  if(edge==='rainbow'){ const g=ctx.createLinearGradient(L,0,R,0); RAINBOW.forEach((c,i)=>g.addColorStop(i/(RAINBOW.length-1),c)); edge=g; }
+  ctx.strokeStyle=edge; ctx.lineWidth=6; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(L-3,TOP+14); ctx.lineTo(L-3,FLOOR-23);
+  ctx.arcTo(L-3,FLOOR+3,L+23,FLOOR+3,26); ctx.lineTo(R-23,FLOOR+3);
+  ctx.arcTo(R+3,FLOOR+3,R+3,FLOOR-23,26); ctx.lineTo(R+3,TOP+14); ctx.stroke();
+
+  // danger line under the cloud
+  ctx.save();
+  ctx.setLineDash([10,10]); ctx.lineWidth=3;
+  if(dangerFlash>0){ ctx.strokeStyle=colors.danger; ctx.globalAlpha=.5+.5*Math.sin(dangerFlash*14); }
+  else { ctx.strokeStyle=J.edge==='rainbow'?colors.edge:J.edge; ctx.globalAlpha=.5; }
+  ctx.beginPath(); ctx.moveTo(L+6,DANGER); ctx.lineTo(R-6,DANGER); ctx.stroke();
+  ctx.restore();
+
+  // soft shadows under blobs resting on the floor
+  ctx.save(); ctx.fillStyle=J.dark?'rgba(0,0,0,.35)':'rgba(60,40,90,.1)';
+  for(const b of blobs){ if(!b.cloud&&b.maxy>FLOOR-5){ ctx.beginPath(); ctx.ellipse(b.x,FLOOR-1,b.rs*0.85,4,0,0,TAU); ctx.fill(); } }
+  ctx.restore();
+
+  // merge ghosts: the two old blobs sliding into the new one
+  for(const g of ghosts){
+    const k=g.t/0.16,e=k*k;
+    ctx.globalAlpha=0.7*(1-k); ctx.fillStyle=g.c;
+    ctx.beginPath(); ctx.arc(g.x+(g.tx-g.x)*e,g.y+(g.ty-g.y)*e,g.r*(1-0.4*k),0,TAU); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+
+  const s=state==='play'?selBlob():null;
+  const lp=aiming&&aimPt?aimPt:hover||{x:(L+R)/2,y:FLOOR};
+  for(const b of blobs) if(!b.cloud) drawOne(b,lp,J);
+  // where the shot will fly
+  if(state==='play'){
+    if(aiming&&aimFrom&&!aimFrom.dead&&!aimCancel) drawAim(aimFrom,aimA,aimSp,aimPow,aimPt,J.ink);
+    else if(s&&!drag&&!aiming&&hover){ const a=solveAim(s,hover.x,hover.y); drawAim(s,a.ang,a.sp,a.pow,hover,J.ink); }
+    else if(s&&usedKeys&&!aiming) drawAim(s,aimA,speedOf(aimPow),aimPow,null,J.ink);
+  }
+  for(const b of blobs) if(b.cloud) drawOne(b,lp,J);
+
+  if(aiming&&state==='play'){
+    ctx.save();
+    ctx.fillStyle=aimCancel?'rgba(242,96,110,.82)':'rgba(242,96,110,.22)';
+    roundRectPath(ctx,L,TOP,R-L,DANGER-TOP,20); ctx.fill();
+    ctx.fillStyle=aimCancel?'#fff':'rgba(160,40,60,.85)'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font=`900 ${land?22:20}px ${FONT}`;
+    ctx.fillText(aimCancel?'✖  Let go to cancel':'✖  Drag back up here to cancel',(L+R)/2,DANGER-16);
+    ctx.restore();
+  }
+
+  for(const p of parts){
+    ctx.globalAlpha=Math.max(0,Math.min(1,p.life/p.max*1.6));
+    ctx.fillStyle=p.col;
+    if(p.star) drawStar(ctx,p.x,p.y,p.sz); else { ctx.beginPath(); ctx.arc(p.x,p.y,p.sz*.6,0,TAU); ctx.fill(); }
+  }
+  ctx.globalAlpha=1;
+
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(const t of texts){
+    const life=t.life||1; ctx.globalAlpha=Math.max(0,Math.min(1,(1-t.t/life)*1.5)); const y=t.y-t.t*(t.math?24:50);
+    if(t.math){
+      ctx.font=`900 22px ${FONT}`;
+      const w=ctx.measureText(t.s).width+24,mx=Math.min(R-w/2,Math.max(L+w/2,t.x)),my=Math.max(TOP+20,y);
+      ctx.fillStyle=colors.panel; ctx.strokeStyle=colors.accent; ctx.lineWidth=3;
+      roundRectPath(ctx,mx-w/2,my-17,w,34,17); ctx.fill(); ctx.stroke();
+      ctx.fillStyle=colors.ink; ctx.fillText(t.s,mx,my+1);
+      continue;
+    }
+    ctx.font=`900 ${t.big?26:21}px ${FONT}`;
+    const tx=clamp(t.x,L+40,R-40);
+    ctx.lineWidth=5; ctx.strokeStyle='#2b1d38'; ctx.strokeText(t.s,tx,y);
+    ctx.fillStyle='#fff'; ctx.fillText(t.s,tx,y);
+  }
+  ctx.globalAlpha=1;
+  drawTut();
+  ctx.restore();
+}
+
+let DECO=[];
+function makeDeco(){ DECO=[...Array(36)].map(()=>({x:L+10+Math.random()*(R-L-20),y:DANGER+10+Math.random()*(FLOOR-DANGER-20),s:2+Math.random()*5,ph:Math.random()*TAU,c:LEVEL_C[(Math.random()*8)|0],a:Math.random()*TAU})); }
+function drawDeco(T){
+  const top=DANGER,hgt=FLOOR-top;
+  ctx.save(); roundRectPath(ctx,L,TOP,R-L,FLOOR-TOP,26); ctx.clip();
+  for(const d of DECO){
+    if(T.deco==='bubbles'){
+      let y=d.y-(clock*14*(d.s/4))%hgt; if(y<top) y+=hgt;
+      ctx.strokeStyle='rgba(95,184,230,.4)'; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.arc(d.x+Math.sin(clock+d.ph)*4,y,d.s*1.4,0,TAU); ctx.stroke();
+    }else if(T.deco==='sprinkles'){
+      ctx.save(); ctx.translate(d.x,d.y); ctx.rotate(d.a); ctx.fillStyle=d.c; ctx.globalAlpha=.4;
+      roundRectPath(ctx,-d.s,-1.6,d.s*2,3.2,1.6); ctx.fill(); ctx.restore();
+    }else if(T.deco==='leaves'){
+      ctx.save(); ctx.translate(d.x,d.y); ctx.rotate(d.a); ctx.fillStyle='#7cbf6a'; ctx.globalAlpha=.3;
+      ctx.beginPath(); ctx.ellipse(0,0,d.s*1.4,d.s*.6,0,0,TAU); ctx.fill(); ctx.restore();
+    }else if(T.deco==='stars'){
+      ctx.fillStyle='#fff'; ctx.globalAlpha=.3+.5*Math.abs(Math.sin(clock*1.5+d.ph));
+      ctx.beginPath(); ctx.arc(d.x,d.y,d.s*.35,0,TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+// ---------- first-play tutorial ----------
+function endTut(){ tut=null; store.set('blobbleJarTut2','1'); }
+function drawTut(){
+  if(!tut) return;
+  if(tut.t>22.5){ endTut(); return; }
+  const c=ctx,T=tut.t%7.5,midX=(L+R)/2,midY=(DANGER+FLOOR)/2;
+  const x1=L+(R-L)*0.28,x2=L+(R-L)*0.62,cy=CLOUD_Y;
+  const face={lx:0,ly:1,blink:false,happy:true,worried:false};
+  c.save();
+  c.fillStyle='rgba(30,20,50,.45)'; c.fillRect(0,0,W,H);
+  let hx,hy,cap,press=false;
+  if(T<2.2){
+    press=Math.sin(T*7)<0; hx=x1+8; hy=cy+26+(press?0:10); cap='👆  Tap a blob';
+    drawBlob(c,x1,cy,RAD(1),null,1,face);
+    c.strokeStyle='#fff'; c.lineWidth=4; c.beginPath(); c.arc(x1,cy,RAD(1)+(press?10:6),0,TAU); c.stroke();
+  }else if(T<4.6){
+    const k=Math.min(1,(T-2.2)/1.6),e=k*k*(3-2*k);
+    hx=x1+(x2-x1)*e+8; hy=cy+26; press=k<1;
+    if(k<1){ drawBlob(c,x2,cy,RAD(1),null,1,face); drawBlob(c,x1+(x2-x1)*e,cy,RAD(1),null,1,face); cap='✋  Drag onto a match'; }
+    else { drawBlob(c,x2,cy,RAD(2)*1.1,null,2,face); cap='🎉  ×2!'; }
+  }else{
+    const k=(T-4.6)/2.9,reach=Math.min(1,k/0.7),bx=midX;
+    press=k<0.78;
+    hx=bx+8+reach*Math.min(80,(R-L)/4); hy=cy+26+reach*(DANGER+40+Math.min(230,FLOOR-DANGER-110)-(cy+26));
+    drawBlob(c,bx,cy,RAD(2),null,2,face);
+    if(press){
+      c.strokeStyle='#fff'; c.globalAlpha=.6; c.lineWidth=7-5*reach; c.lineCap='round';
+      c.beginPath(); c.moveTo(bx,cy); c.lineTo(hx,hy); c.stroke();
+      c.globalAlpha=1; c.lineWidth=5; c.strokeStyle=reach<.4?'#38c172':reach<.75?'#ffb020':'#ff5f6d';
+      c.beginPath(); c.arc(bx,cy,RAD(2)+9,-Math.PI/2,-Math.PI/2+TAU*Math.max(.05,reach)); c.stroke();
+      cap=reach<0.55?'👇  Drag it down into the jar':'💪  Farther = faster';
+    }else cap='🚀  Let go!';
+  }
+  c.textAlign='center'; c.textBaseline='middle';
+  c.font=`900 ${land?34:30}px ${FONT}`;
+  c.lineWidth=7; c.strokeStyle='#2b1d38'; c.strokeText(cap,midX,midY-40); c.fillStyle='#fff'; c.fillText(cap,midX,midY-40);
+  c.font='50px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';
+  c.save(); c.translate(hx,hy); if(press) c.scale(.88,.88); c.fillText('👆',0,18); c.restore();
+  if(tut.t>1){
+    c.font=`900 22px ${FONT}`;
+    c.globalAlpha=.75+.25*Math.sin(clock*4+tut.t*4);
+    c.lineWidth=5; c.strokeText('👍  Tap to play',midX,FLOOR-40); c.fillText('👍  Tap to play',midX,FLOOR-40);
+  }
+  c.restore();
+}
+
+function drawNext(){
+  const d=Math.min(window.devicePixelRatio||1,2),s=34;
+  nextCv.width=s*d; nextCv.height=s*d;
+  const c=nextCv.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,s,s);
+  if(state!=='play') return;
+  const lv=maxSeen;
+  drawBlob(c,s/2,s/2,8+RAD(lv)/88*7,null,lv,{lx:0,ly:.5,blink:false,happy:true,worried:false});
+}
+function drawLadder(){
+  const el=$('ladder'),d=Math.min(window.devicePixelRatio||1,2),w=320,h=56;
+  el.width=w*d; el.height=h*d;
+  const c=el.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,w,h);
+  const rs=LEVEL_C.map((_,i)=>7+i*1.6);
+  const total=rs.reduce((a,r)=>a+r*2,0),gap=(w-total)/(rs.length+1);
+  let x=gap;
+  rs.forEach((r,i)=>{ x+=r; drawBlob(c,x,h-r-4,r,null,i,{lx:0,ly:0,blink:false,happy:i===MAX,worried:false}); x+=r+gap; });
+}
+
+// ---------- layout ----------
+// size = the jar's long side, picked so the jar fills the screen it is on
+function setWorld(isLand,size){
+  const old=land===null?null:{L,R,FLOOR,DANGER};
+  const turned=land!==null&&land!==isLand;
+  land=isLand;
+  if(land){ H=420; W=clamp(Math.round(size||660),600,760); }
+  else { W=400; H=clamp(Math.round(size||640),600,800); }
+  L=14; R=W-14; TOP=10; FLOOR=H-14;
+  CLOUD_Y=TOP+52; DANGER=TOP+120;
+  if(old){
+    // turning the screen: keep every blob in the same spot relative to the jar
+    for(const b of blobs){
+      const fx=(b.x-old.L)/(old.R-old.L);
+      const nx=L+fx*(R-L);
+      const ny=b.cloud?CLOUD_Y:turned?FLOOR-clamp((old.FLOOR-b.y)/(old.FLOOR-old.DANGER),0,1.2)*(FLOOR-DANGER)
+        :Math.max(TOP+b.rs,FLOOR-(old.FLOOR-b.y));
+      const dx=nx-b.x,dy=ny-b.y;
+      for(let i=0;i<b.n;i++){ b.px[i]+=dx; b.py[i]+=dy; b.ox[i]=b.px[i]; b.oy[i]=b.py[i]; }
+      centroid(b); b.danger=0;
+    }
+    grace=2.5;
+    if(turned){ parts=[]; texts=[]; ghosts=[]; drag=null; aiming=false; aimFrom=null; hover=null; }
+  }
+  makeDeco();
+}
+const wantLand=()=>window.innerWidth>window.innerHeight*1.1;
+const POWD=()=>land?250:300;
+function wantSize(want){
+  const r=wrap.getBoundingClientRect(),w=Math.max(1,r.width-16),h=Math.max(1,r.height-8);
+  return want?420*w/h:400*h/w;
+}
+function fit(){
+  const want=wantLand();
+  document.body.classList.toggle('land',want);
+  if(want!==land) setWorld(want,wantSize(want));
+  else{
+    // small changes (like a toolbar appearing) don't resize the jar; real ones do
+    const sz=clamp(wantSize(want),want?600:600,want?760:800),cur=want?W:H;
+    if(Math.abs(sz-cur)>24) setWorld(want,sz);
+  }
+  const r=wrap.getBoundingClientRect();
+  const sc=Math.max(0.1,Math.min((r.width-16)/W,(r.height-8)/H));
+  const d=Math.min(window.devicePixelRatio||1,2);
+  cv.style.width=(W*sc)+'px'; cv.style.height=(H*sc)+'px';
+  cv.width=Math.round(W*sc*d); cv.height=Math.round(H*sc*d);
+  ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+}
+
+// ---------- input ----------
+// Press a blob on the cloud and drag it down into the jar to aim (pressing the jar alone does nothing):
+// the dotted path always passes through your finger, and farther away means a faster shot.
+function toWorld(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}; }
+const inBand=p=>p.y<DANGER-6;
+const offScreen=p=>p.x<0||p.x>W||p.y<0||p.y>H;
+function blobAt(p,slack){
+  let bst=null,bd=1e9;
+  for(const b of blobs){ if(!b.cloud||b.dead) continue; const d=Math.hypot(p.x-b.x,p.y-b.y)-b.rs; if(d<slack&&d<bd){ bd=d; bst=b; } }
+  return bst;
+}
+const speedOf=pow=>SPMIN+(SPMAX-SPMIN)*pow;
+// pick the launch speed from how far away the target is, then the angle that makes the path hit it
+function solveAim(b,tx,ty){
+  const dx=tx-b.x,up=b.y-ty,dist=Math.hypot(dx,up);
+  const pow=clamp((dist-60)/(POWD()-60),0,1);
+  let v=speedOf(pow);
+  const adx=Math.abs(dx);
+  if(adx<0.5) return {ang:up<0?Math.PI/2:-Math.PI/2,sp:v,pow};
+  const vmin2=G*(up+dist)*1.002;
+  if(v*v<vmin2) v=Math.sqrt(vmin2);
+  const v2=v*v,disc=Math.max(0,v2*v2-G*(G*adx*adx+2*up*v2));
+  const th=Math.atan((v2-Math.sqrt(disc))/(G*adx));
+  return {ang:Math.atan2(-v*Math.sin(th),Math.sign(dx)*v*Math.cos(th)),sp:v,pow};
+}
+let aimSp=speedOf(0.45),activePtr=null,lastAimHint=0;
+function aimAt(b,p){ const s=solveAim(b,p.x,p.y); aimA=s.ang; aimSp=s.sp; aimPow=s.pow; aimPt=p; }
+function startAim(b,p){ hover=null; aiming=true; aimFrom=b; aimCancel=false; aimAt(b,p); }
+function endPointer(){ if(drag&&drag.b) drag.b.hold=null; drag=null; aiming=false; aimFrom=null; aimCancel=false; activePtr=null; }
+function cancelAim(){
+  if(aimFrom) aimFrom.pop=1;
+  endPointer();
+  tone(260,0.14,'triangle',0.06,0.7);
+  showToast('👍 Okay! Pick again when you’re ready.');
+}
+cv.addEventListener('pointerdown',e=>{
+  if(tut){ if(tut.t>1) endTut(); return; }
+  if(state!=='play'||paused) return;
+  if(activePtr!==null&&activePtr!==e.pointerId) return; // one finger at a time
+  audio(); const p=toWorld(e);
+  activePtr=e.pointerId;
+  try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+  if(inBand(p)){
+    // on the cloud: grab the blob under (or near) the finger, or the one already picked
+    // aiming must start ON a blob: grab the blob under the finger (with a little finger-sized slack)
+    const on=blobAt(p,16),b=on||blobAt(p,34);
+    if(b){ selectBlob(b); drag={b,sx:p.x,sy:p.y,moved:false,onBlob:!!on}; }
+    return;
+  }
+  // pressing in the jar does nothing: a blob is only fired by dragging it down from the cloud
+  if(performance.now()-lastAimHint>2500){ lastAimHint=performance.now(); const s=getSel(); if(s) s.pop=1; showToast('👆 Drag a blob down from the ☁️ cloud to aim',true); }
+});
+cv.addEventListener('pointermove',e=>{
+  const p=toWorld(e);
+  if(e.pointerType==='mouse'&&activePtr===null){ hover=null; return; }
+  if(e.pointerId!==activePtr) return;
+  if(drag){
+    if(!drag.moved&&Math.hypot(p.x-drag.sx,p.y-drag.sy)>10) drag.moved=true;
+    if(!drag.moved) return;
+    const b=drag.b;
+    if(b.dead||!b.cloud){ drag=null; return; }
+    if(inBand(p)){
+      // slide the blob along the cloud; drop it onto a match to grow it
+      if(drag.onBlob) b.hold={x:clamp(p.x,L+b.rs,R-b.rs),y:clamp(p.y,TOP+b.rs+2,DANGER-b.rs-4)};
+    }else{
+      // finger went down into the jar: now aiming with this blob
+      b.hold=null; drag=null; startAim(b,p);
+    }
+    return;
+  }
+  if(aiming){
+    if(!aimFrom||aimFrom.dead||!aimFrom.cloud){ endPointer(); return; }
+    aimCancel=inBand(p)||offScreen(p);
+    if(!aimCancel) aimAt(aimFrom,p);
+  }
+});
+cv.addEventListener('pointerup',e=>{
+  if(e.pointerId!==activePtr) return;
+  if(aiming){
+    if(aimCancel){ cancelAim(); return; }
+    const b=aimFrom; endPointer(); shootFrom(b,aimA,aimSp); return;
+  }
+  endPointer();
+});
+// if the phone takes over the touch (a system swipe, a call), just let go quietly without shooting
+cv.addEventListener('pointercancel',e=>{ if(e.pointerId===activePtr) endPointer(); });
+cv.addEventListener('lostpointercapture',e=>{ if(e.pointerId===activePtr&&(aiming||drag)) endPointer(); });
+cv.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse'&&activePtr===null) hover=null; });
+window.addEventListener('keydown',e=>{
+  if(state!=='play'||paused) return;
+  const n=parseInt(e.key,10);
+  const order=()=>blobs.filter(b=>b.cloud&&!b.dead).sort((a,b)=>a.x-b.x);
+  if(n>=1&&n<=CLOUD_MAX){ const o=order()[n-1]; if(o) selectBlob(o); e.preventDefault(); }
+  else if(e.key==='Tab'){ const o=order(); if(o.length){ const i=o.findIndex(b=>b.id===selId); selectBlob(o[(i+1)%o.length]); } e.preventDefault(); }
+  else if(e.key==='Escape'&&aiming){ cancelAim(); e.preventDefault(); }
+  else if(e.key==='s'||e.key==='S'){ shakeJar(); e.preventDefault(); }
+  else if(e.key==='ArrowLeft'){ keyAim=1; usedKeys=true; e.preventDefault(); }
+  else if(e.key==='ArrowRight'){ keyAim=-1; usedKeys=true; e.preventDefault(); }
+  else if(e.key==='ArrowUp'){ keyPow=-1; usedKeys=true; e.preventDefault(); }
+  else if(e.key==='ArrowDown'){ keyPow=1; usedKeys=true; e.preventDefault(); }
+  else if(e.key===' '||e.key==='Enter'){ if(document.activeElement&&document.activeElement.tagName==='BUTTON') return; audio(); shootFrom(getSel(),aimA,speedOf(aimPow)); usedKeys=true; e.preventDefault(); }
+});
+window.addEventListener('keyup',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight') keyAim=0;
+  if(e.key==='ArrowUp'||e.key==='ArrowDown') keyPow=0;
+});
+
+// ---------- shake: jiggle the jar so stuck blobs can find their match ----------
+let lastShake=-9;
+function shakeJar(){
+  if(state!=='play'||paused||tut) return;
+  if(clock-lastShake<1.5) return;
+  lastShake=clock; audio();
+  tone(150,0.25,'sawtooth',0.04,0.6); tone(240,0.2,'sine',0.07,1.8,0.08);
+  for(const b of blobs){
+    if(b.dead||b.cloud) continue;
+    addVel(b,(Math.random()-.5)*360,-(240+Math.random()*300));
+    kick(b,b.rs*0.012*(Math.random()-.3));
+  }
+  grace=Math.max(grace,1.6); // shaking never causes a game over
+  if(!reduceMotion) shake=5;
+}
+
+// ---------- saving your jar so you can keep playing later ----------
+const SKEY='blobbleJarSession';
+function saveSession(){
+  if(state!=='play') return;
+  const jw=R-L,jh=FLOOR-DANGER;
+  const data={v:2,mode,daily,dkey:dailyKey,dn:rndCount,age,table,score,maxSeen,nxt,
+    blobs:blobs.filter(b=>!b.dead).map(b=>({lv:b.lv,sp:b.sp,c:b.cloud?1:0,d:b.dbl,x:+((b.x-L)/jw).toFixed(4),y:+((FLOOR-b.y)/jh).toFixed(4)}))};
+  store.set(SKEY,JSON.stringify(data));
+}
+const okItem=o=>o&&Number.isInteger(o.lv)&&o.lv>=0&&o.lv<=LVCAP&&(o.sp===null||o.sp===undefined||o.sp==='rainbow'||o.sp==='bubble');
+function loadSession(){
+  try{
+    const d=JSON.parse(store.get(SKEY,'null'));
+    if(!d||d.v!==2||!Array.isArray(d.blobs)||d.blobs.length>80) return null;
+    if(!AGES[d.age]||!(d.table>=2&&d.table<=10)||!['easy','hard'].includes(d.mode)) return null;
+    if(!Number.isFinite(d.score)||d.score<0||!Number.isInteger(d.maxSeen)) return null;
+    if(!d.blobs.every(o=>okItem(o)&&Number.isFinite(o.x)&&Number.isFinite(o.y))) return null;
+    if(d.daily&&(typeof d.dkey!=='string'||!/^\d{4}-\d\d-\d\d$/.test(d.dkey)||!(d.dn>=0&&d.dn<100000))) return null;
+    return d;
+  }catch(e){ return null; }
+}
+const clearSession=()=>store.del(SKEY);
+function resumeGame(d){
+  if(!d) return;
+  age=d.age; table=d.table; mode=d.mode; daily=!!d.daily; dailyKey=daily?d.dkey:null;
+  store.set('blobbleJarAge',age); store.set('blobbleJarTable',table);
+  if(daily){ rndBase=seeded('blobble-'+dailyKey); for(let i=0;i<d.dn;i++) rndBase(); rndCount=d.dn; }
+  else { rndBase=Math.random; rndCount=0; }
+  resetGameState();
+  score=Math.floor(d.score); scoreEl.textContent=score; maxSeen=clamp(d.maxSeen,0,LVCAP);
+  for(const o of d.blobs){
+    const sp=o.sp||null,r=RAD(o.lv,sp);
+    const x=clamp(L+o.x*(R-L),L+r,R-r);
+    const y=o.c?CLOUD_Y:clamp(FLOOR-o.y*(FLOOR-DANGER),TOP+r,FLOOR-r);
+    const b=makeBlob(x,y,o.lv,sp,{cloud:!!o.c,dbl:o.c?clamp(o.d|0,0,CLOUD_DOUBLES):0});
+    b.age=2; blobs.push(b);
+  }
+  nxt=okItem(d.nxt)?{lv:d.nxt.lv,sp:d.nxt.sp||null}:randItem();
+  state='play'; grace=2.5; spawnT=0.4;
+  hideOverlays(); pickSel(); drawNext();
+}
+
+// ---------- flow ----------
+function resetGameState(){
+  blobs=[]; parts=[]; texts=[]; ghosts=[]; acc=0; deadCount=0;
+  score=0; scoreEl.textContent='0'; maxSeen=0; dangerFlash=0; combo=0; newCards=[];
+  drag=null; aiming=false; aimFrom=null; aimCancel=false; selId=null; lastSelX=(L+R)/2; grace=0; usedKeys=false;
+  playTime=0; paused=false; saveT=2; cardT=0;
+}
+function hideOverlays(){ ['titleScreen','overScreen','pauseScreen','breakScreen','styleScreen'].forEach(id=>$(id).classList.add('hidden')); }
+function startGame(m,isDaily){
+  daily=!!isDaily; dailyKey=daily?todayKey():null;
+  rndBase=daily?seeded('blobble-'+dailyKey):Math.random; rndCount=0;
+  if(daily) m='hard';
+  if(m) mode=m;
+  audio(); clearSession();
+  resetGameState();
+  state='play';
+  nxt=randItem();
+  for(let i=0;i<CLOUD_MAX;i++) spawnCloud(true);
+  spawnT=0.4;
+  hideOverlays();
+  if(store.get('blobbleJarTut2','0')!=='1') tut={t:0};
+  drawNext();
+}
+function gameOver(){
+  state='over'; sOver(); clearSession(); aiming=false; drag=null;
+  $('finalScore').textContent=score;
+  const dr=$('dailyResult');
+  if(daily){ const k='blobbleJarDaily_'+dailyKey,prev=parseInt(store.get(k,'0'),10)||0; if(score>prev) store.set(k,score); dr.textContent='📅 Today’s challenge best: '+Math.max(score,prev); dr.classList.remove('hidden'); }
+  else dr.classList.add('hidden');
+  $('biggest').textContent=label(maxSeen)+(age==='little'?' ('+colorName(maxSeen)+' '+SH(maxSeen)+')':'');
+  $('newBest').classList.toggle('hidden',!(score>0&&score>=best));
+  const nc=$('newCardsLine');
+  if(newCards.length){ nc.textContent='🃏 Cards you finished: '+newCards.join(', '); nc.classList.remove('hidden'); } else nc.classList.add('hidden');
+  $('overScreen').classList.remove('hidden');
+  drawNext();
+}
+function showTitle(){
+  if(state==='play') saveSession();
+  state='title'; paused=false; drag=null; aiming=false; aimFrom=null; tut=null;
+  hideOverlays(); $('titleScreen').classList.remove('hidden');
+  updTitle(); buildAges(); drawNext();
+}
+function updTitle(){
+  const d=loadSession();
+  $('continueBtn').classList.toggle('hidden',!d);
+  const h=$('continueHint');
+  if(d){ h.textContent='Score '+d.score+(d.daily?' · daily challenge':d.mode==='easy'?' · practice':''); h.classList.remove('hidden'); }
+  else h.classList.add('hidden');
+  $('dailyHint').textContent='Same blobs for everyone today. Today’s best: '+(parseInt(store.get('blobbleJarDaily_'+todayKey(),'0'),10)||0);
+  $('cardsHint').textContent='🃏 Challenge cards: '+cardsDone.size+' of '+CARDS.length+' done. See them in 🎨 Style.';
+}
+// lockFn returns a short "how to unlock" label, or null when the option is available
+function buildOpts(el,list,cur,onPick,lockFn){
+  el.innerHTML='';
+  for(const o of list){
+    const b=document.createElement('button'); b.className='opt'+(o.id===cur?' on':'');
+    const lock=lockFn?lockFn(o):null;
+    b.textContent=lock?'🔒 '+lock:o.name; b.disabled=!!lock;
+    if(lock) b.setAttribute('aria-label',o.name+', locked: '+lock);
+    b.onclick=()=>onPick(o.id); el.appendChild(b);
+  }
+}
+function buildAges(){
+  const to=$('tableOpts'); to.classList.toggle('hidden',age!=='times');
+  if(age==='times') buildOpts(to,[2,3,4,5,6,7,8,9,10].map(n=>({id:String(n),name:'×'+n})),String(table),id=>{ table=+id; store.set('blobbleJarTable',id); buildAges(); drawLadder(); drawNext(); });
+  buildOpts($('ageOpts'),Object.keys(AGES).map(id=>({id,name:AGES[id].name})),age,id=>{ age=id; store.set('blobbleJarAge',id); buildAges(); drawLadder(); drawNext(); });
+}
+function buildCards(){
+  const el=$('cardList'); el.innerHTML='';
+  $('cardCount').textContent='('+cardsDone.size+'/'+CARDS.length+')';
+  for(const c of CARDS){
+    const done=cardsDone.has(c.id),th=THEMES.find(t=>t.card===c.id);
+    const row=document.createElement('div'); row.className='cardrow'+(done?' done':'');
+    const b=document.createElement('b'); b.textContent=(done?'✅ ':'⬜ ')+c.name;
+    const s=document.createElement('span'); s.textContent=c.desc();
+    row.appendChild(b); row.appendChild(s);
+    if(th){ const em=document.createElement('em'); em.textContent=(done?'Unlocked: ':'Unlocks: ')+th.name+' jar'; row.appendChild(em); }
+    el.appendChild(row);
+  }
+}
+function buildStyle(){
+  buildOpts($('themeOpts'),THEMES,theme,id=>{ theme=id; store.set('blobbleJarTheme',id); buildStyle(); },o=>o.card&&!cardsDone.has(o.card)?(CARDS.find(c=>c.id===o.card)||{}).name:null);
+  buildOpts($('hatOpts'),HATS,hat,id=>{ hat=id; store.set('blobbleJarHat',id); buildStyle(); },o=>bigBest<o.need?'Make '+label(o.need):null);
+  buildCards();
+  buildOpts($('voiceOpts'),[{id:'1',name:'🗣️ On'},{id:'0',name:'Off'}],voiceOn?'1':'0',id=>{ voiceOn=id==='1'; store.set('blobbleJarVoice',id); if(!voiceOn&&window.speechSynthesis) try{speechSynthesis.cancel();}catch(e){} buildStyle(); });
+  buildOpts($('musicOpts'),[{id:'1',name:'🎵 On'},{id:'0',name:'Off'}],musicOn?'1':'0',id=>{ musicOn=id==='1'; store.set('blobbleJarMusic',id); buildStyle(); });
+  buildOpts($('timerOpts'),[0,10,15,20,30].map(n=>({id:String(n),name:n?n+' min':'Off'})),String(breakMin),id=>{ breakMin=+id; store.set('blobbleJarBreak',id); playTime=0; buildStyle(); });
+  $('iosHint').classList.toggle('hidden',!isApple);
+}
+let styleWasPaused=false;
+$('styleBtn').onclick=()=>{ buildStyle(); styleWasPaused=paused; paused=true; aiming=false; drag=null; $('styleScreen').classList.remove('hidden'); };
+$('styleDone').onclick=()=>{ $('styleScreen').classList.add('hidden'); paused=styleWasPaused; updTitle(); };
+$('playEasy').onclick=()=>startGame('easy');
+$('playHard').onclick=()=>startGame('hard');
+$('playDaily').onclick=()=>startGame('hard',true);
+$('again').onclick=()=>startGame(null,daily);
+$('toEasy').onclick=()=>startGame('easy');
+$('continueBtn').onclick=()=>{ audio(); resumeGame(loadSession()); };
+function setPause(on){ if(on&&state!=='play') return; paused=on; if(on){ aiming=false; drag=null; saveSession(); } $('pauseScreen').classList.toggle('hidden',!on); }
+$('pauseBtn').onclick=()=>setPause(!paused);
+$('resumeBtn').onclick=()=>setPause(false);
+$('pauseNew').onclick=()=>{ clearSession(); startGame(mode,daily); };
+$('pauseHome').onclick=()=>showTitle();
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&state==='play'){ saveSession(); if(!paused&&!tut) setPause(true); } });
+window.addEventListener('pagehide',()=>saveSession());
+document.addEventListener('freeze',()=>saveSession());
+$('replayTut').onclick=()=>{ $('styleScreen').classList.add('hidden'); paused=false; if(state!=='play') startGame(); tut={t:0}; };
+let holdT=null; const hb=$('breakHold'),hbText='Grown-ups: hold to keep playing';
+hb.addEventListener('pointerdown',()=>{ hb.textContent='Keep holding…'; clearTimeout(holdT); holdT=setTimeout(()=>{ holdT=null; $('breakScreen').classList.add('hidden'); paused=false; playTime=0; hb.textContent=hbText; },2000); });
+['pointerup','pointerleave','pointercancel'].forEach(ev=>hb.addEventListener(ev,()=>{ if(holdT){ clearTimeout(holdT); holdT=null; hb.textContent=hbText; } }));
+hb.addEventListener('contextmenu',e=>e.preventDefault());
+$('breakEnd').onclick=()=>showTitle();
+$('shakeBtn').onclick=()=>shakeJar();
+$('soundBtn').onclick=()=>{ muted=!muted; $('soundBtn').textContent=muted?'🔇':'🔊'; $('soundBtn').setAttribute('aria-label',muted?'Sound off':'Sound on'); if(!muted) audio(); else if(window.speechSynthesis) try{speechSynthesis.cancel();}catch(e){} };
+
+document.body.classList.toggle('land',wantLand());
+setWorld(wantLand(),wantSize(wantLand()));
+// a few blobs to watch on the title screen
+for(let i=0;i<7;i++) blobs.push(makeBlob(L+40+Math.random()*(R-L-80),DANGER+60+Math.random()*(FLOOR-DANGER-140),(Math.random()*5)|0,null,{vx:(Math.random()-.5)*200}));
+{ const v='Blobble Jar v'+VERSION+' · '+BUILD; $('verTitle').textContent=v; $('verStyle').textContent=v; document.documentElement.setAttribute('data-version',VERSION); }
+readColors(); fit(); drawLadder(); drawNext(); buildAges(); updTitle();
+// iPhones often reload a page you left for a while: reopen your saved jar, paused, so nothing is lost
+{ const d=loadSession(); if(d){ resumeGame(d); setPause(true); } }
+// stop the page from scrolling or bouncing under your finger (settings screens can still scroll)
+document.addEventListener('touchmove',e=>{ const t=e.target; if(!(t&&t.closest&&t.closest('.overlay'))) e.preventDefault(); },{passive:false});
+window.addEventListener('resize',fit);
+if(window.matchMedia){ const mq=matchMedia('(prefers-color-scheme: dark)'); if(mq.addEventListener) mq.addEventListener('change',readColors); else if(mq.addListener) mq.addListener(readColors); }
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+window.addEventListener('orientationchange',()=>setTimeout(fit,250));
+if(window.visualViewport) visualViewport.addEventListener('resize',fit);
+/*TEST_HOOK*/
+
+let last=performance.now(),errCount=0;
+function recover(err){
+  errCount++;
+  try{ console.error('Blobble Jar recovered from:',err); }catch(_){}
+  for(const b of blobs){ let ok=isFinite(b.x)&&isFinite(b.y)&&isFinite(b.rs); for(let i=0;ok&&i<b.n;i++) ok=isFinite(b.px[i])&&isFinite(b.py[i]); if(!ok) kill(b); }
+  if(deadCount){ blobs=blobs.filter(b=>!b.dead); deadCount=0; }
+  activePtr=null; drag=null; aiming=false; aimFrom=null; acc=0;
+}
+function loop(t){
+  requestAnimationFrame(loop);
+  const dt=Math.min(0.033,Math.max(0,(t-last)/1000)); last=t;
+  try{ if(tut) tut.t+=dt; else if(!paused) update(dt); }catch(err){ recover(err); }
+  try{ ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0); draw(); }catch(err){ recover(err); }
+}
+requestAnimationFrame(loop);
+})();
+</script>
+<script>
+// Save the game on the device so it keeps working with no internet
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+</script>
+</body>
+</html>
