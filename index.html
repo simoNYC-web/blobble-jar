@@ -60,6 +60,11 @@ button{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:18px;p
 button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
 button:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
 footer button{font-size:16px;padding:10px 14px;min-width:50px}
+#tiltBtn{position:relative}
+#tiltBtn.on{background:var(--accent);color:#fff}
+#tiltBtn::after{content:'';position:absolute;right:6px;top:6px;width:9px;height:9px;border-radius:50%;background:#c9c2d6}
+#tiltBtn.on::after{background:#38c172;box-shadow:0 0 0 2px #fff}
+@media (max-width:400px){footer{gap:7px;padding-left:6px;padding-right:6px}footer button{padding:10px 11px}}
 header,footer{touch-action:none}
 button.big{background:var(--accent);color:#fff;font-size:21px;padding:14px 24px;width:100%}
 button.big.alt{background:var(--accent2);color:#14304a}
@@ -125,7 +130,7 @@ body.land .card{max-width:420px}
       <div class="opt-title">Who’s playing?</div>
       <div class="opts" id="ageOpts"></div>
       <div class="opts hidden" id="tableOpts"></div>
-      <p class="small">Blobs wait on the ☁️ cloud. Drag one onto a match to grow it (2 times max on the cloud). Then press a blob and drag it down into the jar to aim: the dotted path shows the way, and dragging farther means a faster shot. Let go to shoot! Blobs stuck? Tap 🫨 Shake.</p>
+      <p class="small">Blobs wait on the ☁️ cloud. Drag one onto a match to grow it (2 times max on the cloud). Then press a blob and drag it down into the jar to aim: the dotted path shows the way, and dragging farther means a faster shot. Let go to shoot! Blobs stuck? Tap 🫨 Shake. Tap 📱 to roll blobs by tipping the phone.</p>
       <p class="small">★ <b>Rainbow</b> blobs match anything. <b>POP</b> bubbles pop the tiny blobs. Quick joins make a <b>Combo</b>!</p>
       <canvas id="ladder"></canvas>
       <button class="big" id="playHard">⭐ Play</button>
@@ -202,6 +207,7 @@ body.land .card{max-width:420px}
   <button id="pauseBtn" aria-label="Pause">⏸</button>
   <button id="shakeBtn" aria-label="Shake the jar">🫨 Shake</button>
   <button id="soundBtn" aria-label="Sound on">🔊</button>
+  <button id="tiltBtn" aria-label="Tilt to roll: off" aria-pressed="false">📱</button>
   <button id="styleBtn" aria-label="Jars, hats, challenge cards and settings">🎨 Style</button>
 </footer>
 
@@ -209,7 +215,7 @@ body.land .card{max-width:420px}
 (()=>{
 'use strict';
 // version: bump this with every release, and match it in sw.js and CHANGELOG.txt
-const VERSION='2.1.0',BUILD='2026-12-11';
+const VERSION='2.2.0',BUILD='2026-12-11';
 const TAU=Math.PI*2;
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -519,7 +525,7 @@ const pairs=[];
 function substep(h){
   const h2=h*h,t=clock;
   for(const b of blobs){
-    let ax=0,ay=G;
+    let ax=(!b.cloud&&!b.flying)?tiltX*TILT_G:0,ay=G;
     if(b.cloud){
       // cloud blobs float: a soft spring holds them at the cloud (or under your finger while dragging)
       if(b.hold){ ax=(b.hold.x-b.x)*300-b.vx*26; ay=(b.hold.y-b.y)*300-b.vy*26; }
@@ -809,6 +815,7 @@ function shootFrom(b,ang,sp){
 
 // ---------- update ----------
 function update(dt){
+  updateTilt(dt);
   if(state==='play'){
     playTime+=dt;
     if(breakMin&&playTime>breakMin*60){ playTime=0; paused=true; aiming=false; drag=null; saveSession(); $('breakScore').textContent=score; $('breakScreen').classList.remove('hidden'); return; }
@@ -1101,6 +1108,7 @@ function draw(){
   else ctx.fillStyle=J.jar;
   roundRectPath(ctx,L,TOP,R-L,FLOOR-TOP,26); ctx.fill();
   if(T.deco) drawDeco(T);
+  drawTiltMeter();
   drawCloud(J);
   let edge=J.edge;
   if(edge==='rainbow'){ const g=ctx.createLinearGradient(L,0,R,0); RAINBOW.forEach((c,i)=>g.addColorStop(i/(RAINBOW.length-1),c)); edge=g; }
@@ -1425,6 +1433,75 @@ window.addEventListener('keyup',e=>{
 
 // ---------- shake: jiggle the jar so stuck blobs can find their match ----------
 let lastShake=-9;
+// ---------- tilt to roll (phone motion sensor) ----------
+// Tipping the phone left/right adds gentle sideways gravity inside the jar so blobs roll together.
+// A real shake of the phone does the same as the 🫨 Shake button. Works on iPhone (after "Allow") and Android,
+// in the Home Screen / website version. Off by default; the 📱 button turns it on/off for every age level.
+const TILT_G=G*0.42, TILT_MAX=24, TILT_DEAD=3;
+let tiltOn=false,tiltX=0,tiltTarget=0,tiltZero=null,tiltRaw=0,tiltListening=false,lastMotionShake=0;
+function screenAngle(){ try{ if(screen.orientation&&typeof screen.orientation.angle==='number') return screen.orientation.angle; }catch(e){} return typeof window.orientation==='number'?window.orientation:0; }
+function onOrient(e){
+  if(e.gamma==null||e.beta==null) return;
+  const a=((screenAngle()%360)+360)%360;
+  // left/right tilt relative to how the screen is turned
+  tiltRaw = a===90 ? e.beta : a===270 ? -e.beta : a===180 ? -e.gamma : e.gamma;
+  if(tiltZero===null) tiltZero=tiltRaw;            // the way it's held when tilt is turned on counts as "level"
+  let d=tiltRaw-tiltZero;
+  if(Math.abs(d)<TILT_DEAD) d=0; else d-=Math.sign(d)*TILT_DEAD;
+  tiltTarget=Math.max(-1,Math.min(1,d/(TILT_MAX-TILT_DEAD)));
+}
+function onMotion(e){
+  const a=e.acceleration; if(!a||a.x==null) return;
+  const m=Math.hypot(a.x||0,a.y||0,a.z||0);
+  if(m>17&&performance.now()-lastMotionShake>1600){ lastMotionShake=performance.now(); shakeJar(); }
+}
+function listenTilt(on){
+  if(on&&!tiltListening){ window.addEventListener('deviceorientation',onOrient); window.addEventListener('devicemotion',onMotion); tiltListening=true; }
+  if(!on&&tiltListening){ window.removeEventListener('deviceorientation',onOrient); window.removeEventListener('devicemotion',onMotion); tiltListening=false; }
+}
+function showTiltBtn(){ const b=$('tiltBtn'); b.classList.toggle('on',tiltOn); b.setAttribute('aria-pressed',tiltOn?'true':'false'); b.setAttribute('aria-label',tiltOn?'Tilt to roll: on':'Tilt to roll: off'); }
+function setTilt(on,quiet){
+  tiltOn=on; tiltZero=null; tiltTarget=0; if(!on) tiltX=0;
+  listenTilt(on); showTiltBtn(); store.set('blobbleJarTilt',on?'1':'0');
+  if(on){
+    if(!quiet) showToast('📱 Tilt is on! Tip the phone to roll the blobs.',true);
+    // if no tilt readings arrive, this device or page can't use the motion sensor
+    setTimeout(()=>{ if(tiltOn&&tiltZero===null){ setTilt(false,true); showToast(inFrame?'📱 Tilt works in the Home Screen version of the game.':'📱 This device can’t tilt the jar.',true); } },1500);
+  }else if(!quiet) showToast('📱 Tilt is off.',true);
+}
+const inFrame=(()=>{ try{ return window.top!==window; }catch(e){ return true; } })();
+function askTilt(quiet){
+  const D=window.DeviceOrientationEvent,M=window.DeviceMotionEvent;
+  if(!D){ showToast('📱 This device can’t tilt the jar.',true); return; }
+  if(typeof D.requestPermission==='function'){
+    // iPhone/iPad: must ask from a tap, and the player taps "Allow"
+    const asks=[D.requestPermission()]; if(M&&typeof M.requestPermission==='function') asks.push(M.requestPermission().catch(()=>'denied'));
+    Promise.all(asks).then(r=>{ if(r[0]==='granted') setTilt(true,quiet); else { setTilt(false,true); if(!quiet) showToast('📱 To use tilt, tap 📱 again and choose “Allow”.',true); } })
+      .catch(()=>{ setTilt(false,true); if(!quiet) showToast(inFrame?'📱 Tilt works in the Home Screen version of the game.':'📱 To use tilt, tap 📱 again and choose “Allow”.',true); });
+  }else setTilt(true,quiet);
+}
+$('tiltBtn').onclick=()=>{ audio(); if(tiltOn) setTilt(false); else askTilt(false); };
+// remember the choice: turn tilt back on with the player's first tap next time (iPhone needs a tap to allow it)
+if(store.get('blobbleJarTilt','0')==='1'){
+  const again=()=>{ window.removeEventListener('touchend',again); window.removeEventListener('click',again); if(!tiltOn) askTilt(true); };
+  window.addEventListener('touchend',again,{passive:true}); window.addEventListener('click',again);
+}
+function updateTilt(dt){
+  // smooth the reading; pause tilt while aiming so the shot goes where the dotted line shows
+  const want=(tiltOn&&state==='play'&&!paused&&!aiming)?tiltTarget:0;
+  tiltX+=(want-tiltX)*Math.min(1,dt*6);
+  if(Math.abs(tiltX)<0.002) tiltX=0;
+}
+function drawTiltMeter(){
+  if(!tiltOn||state!=='play') return;
+  const cx=(L+R)/2,y=FLOOR-18,w=Math.min(90,(R-L)*0.28);
+  ctx.save(); ctx.globalAlpha=0.55; ctx.lineCap='round';
+  ctx.strokeStyle='#b9b0cc'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(cx-w,y); ctx.lineTo(cx+w,y); ctx.stroke();
+  ctx.globalAlpha=0.9; ctx.fillStyle=Math.abs(tiltX)>0.05?'#38c172':'#9a90b0';
+  ctx.beginPath(); ctx.arc(cx+tiltX*w,y,8,0,TAU); ctx.fill();
+  ctx.restore();
+}
+
 function shakeJar(){
   if(state!=='play'||paused||tut) return;
   if(clock-lastShake<1.5) return;
