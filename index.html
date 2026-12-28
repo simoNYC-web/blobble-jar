@@ -117,6 +117,8 @@ body.land .card{max-width:420px}
 .card #quizQ{font-size:46px;line-height:1.1}
 .quizrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
 .quiz{font-size:28px;padding:18px 4px;background:var(--accent2);color:#14304a}
+.zoo{background:rgba(127,127,127,.12);border-radius:16px;padding:10px 12px;margin:4px 0 12px;font-weight:800;font-size:16px;line-height:1.6}
+#shakeBtn.dim{opacity:.5}
 .quiz.right{background:var(--green);color:#fff}.quiz.wrong{background:var(--danger);color:#fff}
 .stickers{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 18px;font-size:30px;line-height:1.2}
 .stickers span{filter:grayscale(1);opacity:.28}.stickers .got{filter:none;opacity:1}
@@ -150,15 +152,17 @@ details.hol summary{font-size:14px;font-weight:700;color:var(--muted);padding:10
       <div class="opts hidden" id="tableOpts"></div>
       <canvas id="ladder"></canvas>
       <button class="big" id="playHard">⭐ Play</button>
-      <div class="two"><button class="big green" id="playDaily">📅 Daily</button><button class="big alt" id="playEasy">🌈 Practice</button></div>
+      <div class="zoo hidden" id="zooLine"></div>
+      <div class="two" id="twoBtns"><button class="big green" id="playDaily">📅 Daily</button><button class="big alt" id="playEasy">🌈 Practice</button></div>
       <div class="hint" id="holHint"></div>
       <details class="hol how"><summary>❓ How to play</summary>
         <p class="small"><b>Goal:</b> join matching blobs to grow bigger ones. If a blob stays above the dotted line too long, the game ends.</p>
+        <p class="small"><b>Big scores:</b> make quick joins in a row. Combo ×3 pays 3 times as much!</p>
         <p class="small"><b>Shoot:</b> drag a blob down from the ☁️ cloud into the jar, then let go. Dragging farther means a faster shot.</p>
         <p class="small"><b>Grow on the cloud:</b> drag a blob onto its match, up to 2 times.</p>
-        <p class="small"><b>Stuck?</b> Tap 🫨 to shake, or 📱 to roll blobs by tipping the phone.</p>
+        <p class="small"><b>Stuck?</b> Tap 🫨 to shake (3 a game, and each Combo ×4 earns one more), or 📱 to roll blobs by tipping the phone.</p>
         <p class="small"><b>Special blobs:</b> ★ rainbow matches anything. POP clears the tiny blobs.</p>
-        <p class="small"><b>Practice</b> has no game over. <b>Daily</b> gives everyone the same blobs today. <span id="dailyHint"></span></p>
+        <p class="small"><b>Little ones</b> never lose: every 16 bursts into an animal to collect. <b>Practice</b> has no game over. <b>Daily</b> gives everyone the same blobs today. <span id="dailyHint"></span></p>
       </details>
       <div class="hint" id="cardsHint"></div>
       <div class="hint ver" id="verTitle"></div>
@@ -193,7 +197,7 @@ details.hol summary{font-size:14px;font-weight:700;color:var(--muted);padding:10
       <div class="codebox" id="saveCode"></div>
       <div class="opts"><button class="opt" id="copyCode">📋 Copy my code</button></div>
       <label class="hint" for="codeIn" style="display:block;text-align:left;margin-bottom:4px">Have a code?</label>
-      <div class="coderow"><input id="codeIn" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="BJ1-…"><button class="opt" id="useCode">Use it</button></div>
+      <div class="coderow"><input id="codeIn" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="BJ2-…"><button class="opt" id="useCode">Use it</button></div>
       <p class="hint" id="codeMsg" aria-live="polite"></p>
       <div class="opts"><button class="opt" id="resetBest">Start best scores over</button></div>
       <div class="opts"><button class="opt" id="replayTut">👆 Show me how to play</button></div>
@@ -263,7 +267,7 @@ details.hol summary{font-size:14px;font-weight:700;color:var(--muted);padding:10
 (()=>{
 'use strict';
 // version: bump this with every release, and match it in sw.js and CHANGELOG.txt
-const VERSION='2.4.1',BUILD='2026-12-25';
+const VERSION='2.5.0',BUILD='2026-12-28';
 const TAU=Math.PI*2;
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -290,9 +294,11 @@ const LEVEL_C=['#ff8fb1','#ffa45c','#ffd84d','#7ddc6f','#4fd1d9','#5b9dff','#a77
 const EXTRA_C=['#ff9f1c','#2ec4b6','#e63946','#8338ec','#3a86ff','#fb5607','#06d6a0','#ef476f','#118ab2','#ffbe0b'];
 const MAX=9,LVCAP=19;
 // each size is 1.28x wider than the last, so a joined blob takes less room than the two it came from
-const RAD=(lv,sp)=>sp?20:Math.min(13*Math.pow(1.28,lv),88);
+// Big blobs keep growing until they nearly fill the jar. A jar saved before v2.5 keeps its old sizes (and old scoring) until that game ends.
+let oldJar=false;
+const RAD=(lv,sp)=>sp?20:Math.min(13*Math.pow(1.28,lv),oldJar?88:Math.min((R-L)*.43,(FLOOR-DANGER)*.45));
 const LVC=lv=>lv<=MAX?LEVEL_C[lv]:EXTRA_C[(lv-MAX-1)%EXTRA_C.length];
-const PTS=lv=>2**(lv+1);
+const PTS=lv=>oldJar?2**(lv+1):5*(lv+1);
 
 // doubling starts at 1. A jar saved before v2.3 (when it started at 2) keeps its old numbers until that game ends
 let fromOne=true;
@@ -538,14 +544,15 @@ const HATS=[
 ];
 // ---- holiday challenge cards: open only while that holiday is on, each one earns a sticker (and sometimes a hat to keep) ----
 const HOLCARDS={
-  newyear:{k:'combo',n:3,d:()=>'Make a Combo ×3.'}, lunar:{k:'lv',n:6,d:()=>'Make a '+label(6)+'.'},
+  newyear:{k:'combo',n:3,d:()=>'Make a Combo ×3.'}, lunar:{k:'lv',n:6,d:()=>'Make a '+label(age==='little'?TOP_LITTLE:6)+'.'},
   valentine:{k:'bullseye',n:1,d:()=>'Shoot a blob straight into its match.'}, patrick:{k:'star',n:1,d:()=>'Use a ★ rainbow blob.'},
-  easter:{k:'pop',n:1,d:()=>'Pop a POP bubble.'}, eid:{k:'lv',n:6,d:()=>'Make a '+label(6)+'.'},
-  july4:{k:'combo',n:3,d:()=>'Make a Combo ×3.'}, halloween:{k:'lv',n:6,d:()=>'Make a '+label(6)+'.'},
+  easter:{k:'pop',n:1,d:()=>'Pop a POP bubble.'}, eid:{k:'lv',n:6,d:()=>'Make a '+label(age==='little'?TOP_LITTLE:6)+'.'},
+  july4:{k:'combo',n:3,d:()=>'Make a Combo ×3.'}, halloween:{k:'lv',n:6,d:()=>'Make a '+label(age==='little'?TOP_LITTLE:6)+'.'},
   diwali:{k:'cloud2',n:1,d:()=>'Grow one blob 2 times up on the cloud.'}, thanks:{k:'crowd',n:10,d:()=>'Have 10 blobs in the jar at once.'},
-  hanukkah:{k:'joins',n:8,d:()=>'Make 8 joins in one game.'}, christmas:{k:'lv',n:6,d:()=>'Make a '+label(6)+'.'},
+  hanukkah:{k:'joins',n:8,d:()=>'Make 8 joins in one game.'}, christmas:{k:'lv',n:6,d:()=>'Make a '+label(age==='little'?TOP_LITTLE:6)+'.'},
   kwanzaa:{k:'cloudJoins',n:7,d:()=>'Make 7 joins on the cloud in one game.'}
 };
+const holN=c=>c.k==='lv'&&age==='little'?TOP_LITTLE:c.n;
 const HOLIDS=Object.keys(HOLCARDS),holObj=id=>SEASONAL.find(t=>t.id===id),holIcon=id=>holObj(id).name.split(' ')[0];
 const holDone=new Set(String(store.get('blobbleJarHolCards','')).split(',').filter(id=>HOLCARDS[id]));
 function holidaysToday(){
@@ -556,7 +563,7 @@ let holNow=[];
 function holEvent(k,n){
   if(state!=='play') return;
   for(const id of holNow){
-    const c=HOLCARDS[id]; if(holDone.has(id)||c.k!==k||n<c.n) continue;
+    const c=HOLCARDS[id]; if(holDone.has(id)||c.k!==k||n<holN(c)) continue;
     holDone.add(id); store.set('blobbleJarHolCards',[...holDone].join(','));
     const h=HATS.find(h=>h.hol===id),nm=holObj(id).name; newCards.push(nm);
     showToast(nm+' sticker!'+(h?' You keep the '+h.name+'!':'')); sKing(); confetti((L+R)/2,(DANGER+FLOOR)/2,40);
@@ -662,21 +669,34 @@ let keyAim=0,keyPow=0,usedKeys=false,selId=null,lastSelX=200,spawnT=0,maxSeen=0,
 let deadCount=0,newCards=[],cardT=0,saveT=0,acc=0,tipT=0;
 let nextId=1,joins=0,cloudJoins=0;
 // practice has its own best score, because it never ends
-const bestKey=()=>mode==='easy'?'blobbleJarBestPractice':'blobbleJarBest';
-function loadBest(){ best=parseInt(store.get(bestKey(),'0'),10)||0; bestEl.textContent=best; $('bestLab').textContent=mode==='easy'?'Practice':'Best'; }
+const bestKey=()=>age==='little'?'blobbleJar3BestLittle':mode==='easy'?'blobbleJar3BestPractice':'blobbleJar3Best';
+function loadBest(){ best=parseInt(store.get(bestKey(),'0'),10)||0; bestEl.textContent=best; $('bestLab').textContent=age!=='little'&&mode==='easy'?'Practice':'Best'; }
+
+const noLose=()=>mode==='easy'||(age==='little'&&!oldJar);
+// ---------- animal stickers (Little ones): every 16 bursts into one ----------
+const ANIMALS=['🐶','🐱','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🦉','🐢','🐙','🐠','🐬','🦋','🐞','🦄','🦖'],TOP_LITTLE=4;
+const ANAMES='dog,cat,bunny,fox,bear,panda,koala,tiger,lion,cow,pig,frog,monkey,chicken,penguin,owl,turtle,octopus,fish,dolphin,butterfly,ladybug,unicorn,dinosaur'.split(',');
+const zoo=new Set(String(store.get('blobbleJarZoo','')).split(',').filter(a=>ANIMALS.includes(a)));
+function freshBlob(b){ if(age==='little'&&!oldJar&&state==='play'&&b.lv>=TOP_LITTLE){ b.party=1.5; b.happy=3; b.glow=b.glowMax=9; } }
+function animalBurst(b){
+  kill(b); const left=ANIMALS.filter(a=>!zoo.has(a)),a=(left.length?left:ANIMALS)[(Math.random()*(left.length||ANIMALS.length))|0];
+  zoo.add(a); store.set('blobbleJarZoo',[...zoo].join(','));
+  confetti(b.x,b.y,46); sKing(); texts.push({x:clamp(b.x,L+60,R-60),y:Math.max(DANGER+50,b.y),t:0,s:a,emoji:true,life:2.4});
+  const nm=ANAMES[ANIMALS.indexOf(a)]; showToast(a+' You found a '+nm+'! '+zoo.size+' of '+ANIMALS.length+' animals'); speak('Sixteen! You found a '+nm+'!',true); addScore(50,b.x,b.y-40);
+}
 
 // ---------- blobs ----------
 function makeBlob(x,y,lv,sp,opt){
   opt=opt||{};
   const R0=RAD(lv,sp);
-  const n=sp?14:clamp(Math.round(TAU*R0/8),12,28);
+  const n=sp?14:clamp(Math.round(TAU*R0/8),12,R0>90?48:28);
   const rs=opt.rs||R0;
   const b={id:nextId++,lv,sp:sp||null,n,R0,rs,pm:Math.PI*R0*R0/n,k:sp?0.08:KSHAPE,
     px:new Float64Array(n),py:new Float64Array(n),ox:new Float64Array(n),oy:new Float64Array(n),
     ca:new Float64Array(n),sa:new Float64Array(n),
     x,y,vx:0,vy:0,minx:0,maxx:0,miny:0,maxy:0,
     cloud:!!opt.cloud,dbl:opt.dbl||0,hold:null,glow:0,glowMax:1,pop:0,airT:0,flying:false,tc:false,
-    age:0,blink:1+Math.random()*3,blinkT:0,happy:0,danger:0,dead:false};
+    age:0,sup:-9,blink:1+Math.random()*3,blinkT:0,happy:0,danger:0,dead:false};
   for(let i=0;i<n;i++){
     const a=i*TAU/n; b.ca[i]=Math.cos(a); b.sa[i]=Math.sin(a);
     b.px[i]=x+b.ca[i]*rs; b.py[i]=y+b.sa[i]*rs;
@@ -706,7 +726,7 @@ function randItem(){
   return {lv:randLevel(),sp:null};
 }
 function randLevel(){
-  const top=daily?3:Math.min(age==='little'?3:4,Math.max(2,maxSeen-1));
+  const top=daily?3:Math.min(age==='little'?2:4,Math.max(2,maxSeen-1));
   let t=0; const w=[];
   for(let i=0;i<=top;i++){ const v=top+1-i; w.push(v); t+=v; }
   let x=rnd()*t;
@@ -715,7 +735,7 @@ function randLevel(){
 }
 
 // ---------- jelly physics ----------
-const tmpx=new Float64Array(32),tmpy=new Float64Array(32);
+const tmpx=new Float64Array(64),tmpy=new Float64Array(64);
 function shapeMatch(b){
   const n=b.n,px=b.px,py=b.py,ca=b.ca,sa=b.sa,r=b.rs,k=b.k;
   let cx=0,cy=0;
@@ -802,9 +822,21 @@ function walls(b){
     else if(py[i]<tp){ const v=py[i]-oy[i]; py[i]=tp; oy[i]=v<0?tp+v*0.2:tp; touched=true; }
   }
   if(touched){ b.tc=true; b.flying=false; }
+  if(floor) b.sup=clock;
   if(floor&&b.sp==='bubble'&&!b.cloud&&b.age>0.08) popQueue.push(b);
 }
 
+// If one blob ends up inside another (fast drags can do that), slide them apart so neither gets trapped.
+function shift(b,dx,dy){ for(let i=0;i<b.n;i++){ b.px[i]+=dx; b.ox[i]+=dx; b.py[i]+=dy; b.oy[i]+=dy; } b.x+=dx; b.y+=dy; b.minx+=dx; b.maxx+=dx; b.miny+=dy; b.maxy+=dy; }
+function untangle(a,b){
+  let dx=b.x-a.x,dy=b.y-a.y; const d=Math.hypot(dx,dy),min=Math.max(a.rs,b.rs)+Math.min(a.rs,b.rs)*.25;
+  if(d>=min) return;
+  if(a.cloud&&b.cloud){ dx=dx||(a.id<b.id?1:-1); dy=0; }
+  else if(a.cloud!==b.cloud){ dx=0; dy=a.cloud?1:-1; }        // cloud blobs stay up, jar blobs go down
+  else if(d<.01){ dx=a.id<b.id?1:-1; dy=0; }
+  const m=Math.hypot(dx,dy)||1,p=Math.min(1.6,min-d),wa=a.hold?0:b.hold?1:b.pm*b.n/(a.pm*a.n+b.pm*b.n);
+  shift(a,-dx/m*p*wa,-dy/m*p*wa); shift(b,dx/m*p*(1-wa),dy/m*p*(1-wa));
+}
 const pairs=[];
 function substep(h){
   const h2=h*h,t=clock;
@@ -836,6 +868,8 @@ function substep(h){
     for(let j=i+1;j<nb;j++){
       const b=blobs[j];
       if(a.maxx<b.minx||b.maxx<a.minx||a.maxy<b.miny||b.maxy<a.miny) continue;
+      if(a.cloud!==b.cloud&&!a.sp&&!b.sp&&a.lv!==b.lv&&(a.cloud?b:a).age<0.7) continue;   // a fresh shot slips past its cloud neighbours
+      if(a.lv!==b.lv||a.sp||b.sp) untangle(a,b);
       const hitA=pointsVsPoly(a,b),hitB=pointsVsPoly(b,a);
       if(hitA||hitB) pairs.push(a,b);
     }
@@ -879,7 +913,7 @@ function handleContacts(){
   for(let k=0;k<pairs.length;k+=2){
     const a=pairs[k],b=pairs[k+1];
     if(a.dead||b.dead) continue;
-    a.tc=b.tc=true;
+    a.tc=b.tc=true; if(!a.cloud&&!b.cloud) a.sup=b.sup=clock;
     if(a.sp||b.sp){ handleSpecial(a,b); continue; }
     if(a.lv===b.lv){
       if(canMerge(a,b)){ doMerge(a,b); continue; }
@@ -900,16 +934,16 @@ function doMerge(a,b){
   ghost(a,x,y); ghost(b,x,y);
   if(aiming&&(aimFrom===a||aimFrom===b)){ aiming=false; aimFrom=null; }
   if(drag&&(drag.b===a||drag.b===b)) drag=null;
-  if(lv>=LVCAP){ addScore(PTS(lv+1),x,y); confetti(x,y,40); sKing(); comboHit(x,y,PTS(lv+1)); return; }
+  if(lv>=LVCAP){ confetti(x,y,40); sKing(); comboHit(x,y,PTS(lv+1)); return; }
   const nb=makeBlob(x,y,lv+1,null,{cloud,dbl:cloud?Math.max(a.dbl,b.dbl)+1:0,rs:Math.max(a.rs,b.rs),vx,vy:cloud?vy*0.3:vy-60});
   // a freshly joined blob shimmers for a moment and can't join again until the shimmer fades
   nb.glow=nb.glowMax=0.3+0.05*(lv+1); nb.happy=1.3;
   kick(nb,nb.rs*0.01);
   if(!cloud) nb.airT=0.3;
-  blobs.push(nb);
+  blobs.push(nb); freshBlob(nb);
   if(cloud&&(selId===a.id||selId===b.id||!selBlob())) selId=nb.id;
   noteBig(lv+1);
-  addScore(PTS(lv+1),x,y); showMath(lv+1,x,y,cloud); comboHit(x,y,PTS(lv+1));
+  showMath(lv+1,x,y,cloud); comboHit(x,y,PTS(lv+1));
   burst(x,y,LVC(lv+1),6+Math.min(lv,10)*2);
   sPop(lv+1); announce(lv+1,x,y);
   if(lv+1>=MAX){ sKing(); confetti(x,y,30); }
@@ -917,13 +951,13 @@ function doMerge(a,b){
   if(state==='play'){
     quizJoins++; joins++; holEvent('joins',joins); if(cloud){ cloudJoins++; holEvent('cloudJoins',cloudJoins); }
     cardDone('first');
-    if(hit){ cardDone('bullseye'); holEvent('bullseye',1); }
+    if(hit){ if(!oldJar) addScore(40,x,y-86,'🎯 Bullseye +40'); cardDone('bullseye'); holEvent('bullseye',1); }
     if(cloud&&nb.dbl>=CLOUD_DOUBLES) { cardDone('cloud2'); holEvent('cloud2',1); }
   }
 }
 function airJoin(b){
   if(state!=='play'||b.cloud) return;
-  texts.push({x:b.x,y:b.y-b.rs-20,t:0,s:'✨ Air join!',big:true,life:1.2});
+  texts.push({x:b.x,y:b.y-b.rs-20,t:0,s:oldJar?'✨ Air join!':'✨ Air join +20',big:true,life:1.2}); if(!oldJar) addScore(20,b.x,b.y,' ');
   cardDone('air');
 }
 function bubblePop(bub){
@@ -959,9 +993,9 @@ function starBoost(n){
   if(old>=LVCAP){ addScore(PTS(old),n.x,n.y); n.happy=1.5; return; }
   const nl=old+1;
   n.lv=nl; n.R0=RAD(nl); n.pm=Math.PI*n.R0*n.R0/n.n; n.happy=1.5;
-  n.glow=n.glowMax=0.3+0.05*nl; kick(n,n.rs*0.012);
+  n.glow=n.glowMax=0.3+0.05*nl; kick(n,n.rs*0.012); freshBlob(n);
   noteBig(nl);
-  addScore(PTS(nl),n.x,n.y); showMath(nl,n.x,n.y); comboHit(n.x,n.y,PTS(nl));
+  showMath(nl,n.x,n.y); comboHit(n.x,n.y,PTS(nl));
   if(state==='play') texts.push({x:n.x,y:n.y-62,t:0,s:'★ ×2!',big:true,life:1.4});
   sPop(nl); announce(nl,n.x,n.y);
   if(state==='play'&&old>=5) cardDone('rainbow');
@@ -1024,10 +1058,14 @@ function checkCards(){
 function comboHit(x,y,base){
   if(state!=='play') return;
   combo=(clock-lastMerge<1.3)?combo+1:1; lastMerge=clock;
-  if(combo>=2){
-    addScore(Math.round(base*(combo-1)*0.5),x,y-60,'Combo ×'+combo+'!');
-    tone(520+Math.min(combo,8)*90,0.12,'square',0.04,1.4);
+  if(oldJar){ addScore(base,x,y); if(combo>=2) addScore(Math.round(base*(combo-1)*0.5),x,y-60,'Combo ×'+combo+'!'); }
+  else{
+    // each quick join in a row is worth one more helping: 1×, 2×, 3× ... so chains beat big numbers
+    addScore(base*Math.min(combo,10),x,y);
+    if(combo>=2) texts.push({x,y:y-60,t:0,s:'Combo ×'+combo+'!',big:true});
+    if(combo>=SHAKE_COMBO&&combo%SHAKE_COMBO===0&&limited()&&shakes<SHAKE_MAX){ shakes++; showShakes(); showToast('🫨 Combo ×'+combo+'! You earned a shake.'); }
   }
+  if(combo>=2){ const n=[523,587,659,784,880,1047,1175,1319,1568][Math.min(combo-2,8)]; tone(n,0.16,'triangle',0.09); tone(n*1.5,0.12,'sine',0.04,1,0.07); }
   holEvent('combo',combo);
   if(combo>=4) cardDone('combo4');
 }
@@ -1040,7 +1078,7 @@ function addScore(p,x,y,lab){
   if(state!=='play') return;
   score+=p; scoreEl.textContent=score;
   texts.push({x,y,t:0,s:lab||'+'+p+' ⭐',big:!!lab});
-  if(score>best){ best=score; bestEl.textContent=best; store.set(bestKey(),best); }
+  if(!oldJar&&score>best){ best=score; bestEl.textContent=best; store.set(bestKey(),best); }
 }
 
 // ---------- particles ----------
@@ -1092,7 +1130,7 @@ const canPair=(a,b)=>{
   return a.lv===b.lv&&Math.max(a.dbl,b.dbl)<CLOUD_DOUBLES;
 };
 function shootFrom(b,ang,sp){
-  if(!b||b.dead||!b.cloud||state!=='play'||!isFinite(ang)||!isFinite(sp)) return;
+  if(!b||b.dead||!b.cloud||b.party>0||state!=='play'||!isFinite(ang)||!isFinite(sp)) return;
   const pow=clamp((sp-SPMIN)/(SPMAX-SPMIN),0,1);
   b.cloud=false; b.hold=null; b.age=0; b.flying=true; b.dbl=0; b.danger=0;
   setVel(b,Math.cos(ang)*sp,Math.sin(ang)*sp);
@@ -1131,15 +1169,16 @@ function update(dt){
   for(const b of blobs){
     if(b.dead) continue;
     if(!isFinite(b.x)||!isFinite(b.y)){ kill(b); continue; }
+    if(b.party>0){ b.party-=dt; if(b.party<=0){ animalBurst(b); continue; } }
     b.age+=dt; b.glow=Math.max(0,b.glow-dt); b.pop=Math.max(0,b.pop-dt*3); b.happy=Math.max(0,b.happy-dt);
     if(b.rs!==b.R0){ b.rs+=(b.R0-b.rs)*Math.min(1,dt*9); if(Math.abs(b.R0-b.rs)<0.05) b.rs=b.R0; }
     b.blink-=dt; if(b.blink<0){ b.blinkT=0.13; b.blink=2+Math.random()*3; }
     b.blinkT=Math.max(0,b.blinkT-dt);
-    if(state==='play'&&!b.cloud&&grace<=0&&b.age>1.2&&b.miny<DANGER) b.danger+=dt;
+    if(state==='play'&&!b.cloud&&grace<=0&&b.age>1.2&&b.miny<DANGER&&clock-b.sup<0.25) b.danger+=dt;   // only a blob resting on the pile counts, never one caught on the cloud
     else b.danger=Math.max(0,b.danger-dt*2);
     if(b.danger>0.4) anyDanger=true;
     if(state==='play'&&b.danger>DANGER_LIMIT){
-      if(mode==='easy'){ kill(b); burst(b.x,b.y,LVC(b.lv),12); sSparkle(); }
+      if(noLose()){ kill(b); burst(b.x,b.y,LVC(b.lv),12); sSparkle(); }
       else { gameOver(); break; }
     }
   }
@@ -1461,6 +1500,7 @@ function draw(){
   ctx.textAlign='center'; ctx.textBaseline='middle';
   for(const t of texts){
     const life=t.life||1; ctx.globalAlpha=Math.max(0,Math.min(1,(1-t.t/life)*1.5)); const y=t.y-t.t*(t.math?24:50);
+    if(t.emoji){ const k=Math.min(1,t.t*4); ctx.font=`${Math.round(96*k)}px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif`; ctx.fillText(t.s,t.x,t.y-t.t*18); continue; }
     if(t.math){
       ctx.font=`900 22px ${FONT}`;
       // counting dots: one group per blob that joined, so little ones can count them all
@@ -1558,16 +1598,16 @@ function drawNext(){
   const c=nextCv.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,s,s);
   if(state!=='play') return;
   const lv=maxSeen;
-  drawBlob(c,s/2,s/2,8+RAD(lv)/88*7,null,lv,{lx:0,ly:.5,blink:false,happy:true,worried:false});
+  drawBlob(c,s/2,s/2,8+Math.min(1,RAD(lv)/88)*7,null,lv,{lx:0,ly:.5,blink:false,happy:true,worried:false});
 }
 function drawLadder(){
   const el=$('ladder'),d=Math.min(window.devicePixelRatio||1,2),w=320,h=56;
   el.width=w*d; el.height=h*d;
   const c=el.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,w,h);
-  const rs=LEVEL_C.map((_,i)=>7+i*1.6);
+  const rs=(age==='little'?LEVEL_C.slice(0,TOP_LITTLE+1):LEVEL_C).map((_,i)=>age==='little'?13+i*3:7+i*1.6);
   const total=rs.reduce((a,r)=>a+r*2,0),gap=(w-total)/(rs.length+1);
   let x=gap;
-  rs.forEach((r,i)=>{ x+=r; drawBlob(c,x,h-r-4,r,null,i,{lx:0,ly:0,blink:false,happy:i===MAX,worried:false}); x+=r+gap; });
+  rs.forEach((r,i)=>{ x+=r; drawBlob(c,x,h-r-4,r,null,i,{lx:0,ly:0,blink:false,happy:i===rs.length-1,worried:false}); x+=r+gap; });
 }
 
 // ---------- layout ----------
@@ -1590,6 +1630,7 @@ function setWorld(isLand,size){
       const dx=nx-b.x,dy=ny-b.y;
       for(let i=0;i<b.n;i++){ b.px[i]+=dx; b.py[i]+=dy; b.ox[i]=b.px[i]; b.oy[i]=b.py[i]; }
       centroid(b); b.danger=0;
+      b.R0=RAD(b.lv,b.sp); b.pm=Math.PI*b.R0*b.R0/b.n;   // the biggest size depends on the jar's shape
     }
     grace=2.5;
     if(turned){ parts=[]; texts=[]; ghosts=[]; drag=null; aiming=false; aimFrom=null; hover=null; }
@@ -1728,6 +1769,9 @@ window.addEventListener('keyup',e=>{
 
 // ---------- shake: jiggle the jar so stuck blobs can find their match ----------
 let lastShake=-9;
+const SHAKE_START=3,SHAKE_MAX=5,SHAKE_COMBO=4; let shakes=SHAKE_START;
+const limited=()=>!noLose()&&!oldJar;
+function showShakes(){ const l=state==='play'&&limited(),b=$('shakeBtn'); b.textContent='🫨 Shake'+(l?' '+shakes:''); b.classList.toggle('dim',l&&!shakes); b.setAttribute('aria-label',l?'Shake the jar, '+shakes+' left':'Shake the jar'); }
 // ---------- tilt to roll (phone motion sensor) ----------
 // Tipping the phone left/right adds gentle sideways gravity inside the jar so blobs roll together.
 // A real shake of the phone does the same as the 🫨 Shake button. Works on iPhone (after "Allow") and Android,
@@ -1799,7 +1843,11 @@ function drawTiltMeter(){
 
 function shakeJar(){
   if(state!=='play'||paused||tut) return;
-  if(clock-lastShake<1.5) return;
+  if(clock-lastShake<1.5||!blobs.some(b=>!b.dead&&!b.cloud)) return;
+  if(limited()){
+    if(!shakes){ lastShake=clock; showToast('🫨 No shakes left. Make a Combo ×'+SHAKE_COMBO+' to earn one!'); tone(200,0.15,'triangle',0.06); return; }
+    shakes--; showShakes();
+  }
   lastShake=clock; audio();
   tone(150,0.25,'sawtooth',0.04,0.6); tone(240,0.2,'sine',0.07,1.8,0.08);
   for(const b of blobs){
@@ -1816,7 +1864,7 @@ const SKEY='blobbleJarSession';
 function saveSession(){
   if(state!=='play') return;
   const jw=R-L,jh=FLOOR-DANGER;
-  const data={v:2,one:fromOne?1:0,tm:trueMath?1:0,mode,daily,dkey:dailyKey,dn:rndCount,age,table,score,maxSeen,nxt,
+  const data={v:2,sc:oldJar?1:2,sh:shakes,one:fromOne?1:0,tm:trueMath?1:0,mode,daily,dkey:dailyKey,dn:rndCount,age,table,score,maxSeen,nxt,
     blobs:blobs.filter(b=>!b.dead).map(b=>({lv:b.lv,sp:b.sp,c:b.cloud?1:0,d:b.dbl,x:+((b.x-L)/jw).toFixed(4),y:+((FLOOR-b.y)/jh).toFixed(4)}))};
   store.set(SKEY,JSON.stringify(data));
 }
@@ -1835,7 +1883,7 @@ function loadSession(){
 const clearSession=()=>store.del(SKEY);
 function resumeGame(d){
   if(!d) return;
-  fromOne=d.age!=='double'||d.one===1; trueMath=d.age==='double'||d.tm===1;
+  oldJar=d.sc!==2; fromOne=d.age!=='double'||d.one===1; trueMath=d.age==='double'||d.tm===1;
   age=d.age; table=d.table; mode=d.mode; daily=!!d.daily; dailyKey=daily?d.dkey:null;
   store.set('blobbleJarAge',age); store.set('blobbleJarTable',table);
   if(daily){ rndBase=seeded('blobble-'+dailyKey); for(let i=0;i<d.dn;i++) rndBase(); rndCount=d.dn; }
@@ -1851,7 +1899,9 @@ function resumeGame(d){
   }
   nxt=okItem(d.nxt)?{lv:d.nxt.lv,sp:d.nxt.sp||null}:randItem();
   state='play'; grace=2.5; spawnT=0.4;
-  hideOverlays(); pickSel(); drawNext();
+  if(!oldJar) shakes=Number.isInteger(d.sh)?clamp(d.sh,0,SHAKE_MAX):SHAKE_START;
+  for(const b of blobs) freshBlob(b);
+  hideOverlays(); pickSel(); drawNext(); showShakes();
 }
 
 // ---------- quick questions (Times tables): joins only reach ×1 ×2 ×4 ×8, so these practise the rest ----------
@@ -1886,13 +1936,14 @@ function resetGameState(){
   loadBest(); joins=0; cloudJoins=0; closeQuiz();
   score=0; scoreEl.textContent='0'; maxSeen=0; dangerFlash=0; combo=0; newCards=[];
   drag=null; aiming=false; aimFrom=null; aimCancel=false; selId=null; lastSelX=(L+R)/2; grace=0; usedKeys=false;
-  playTime=0; paused=false; saveT=2; cardT=0;
+  playTime=0; paused=false; saveT=2; cardT=0; shakes=SHAKE_START;
 }
 let hintShown=false;
 function startHint(){ if(hintShown||state!=='play') return; hintShown=true; if(!tut) showToast('👆 Drag a blob down from the ☁️ cloud to aim',true); }
 function hideOverlays(){ ['titleScreen','overScreen','pauseScreen','breakScreen','styleScreen'].forEach(id=>$(id).classList.add('hidden')); }
 function startGame(m,isDaily){
-  fromOne=true; trueMath=true;
+  fromOne=true; trueMath=true; oldJar=false;
+  if(age==='little'){ isDaily=false; m='hard'; }
   daily=!!isDaily; dailyKey=daily?todayKey():null;
   rndBase=daily?seeded('blobble-'+dailyKey):Math.random; rndCount=0;
   if(daily) m='hard';
@@ -1906,16 +1957,16 @@ function startGame(m,isDaily){
   hideOverlays();
   if(store.get('blobbleJarTut2','0')!=='1') tut={t:0};
   startHint();
-  drawNext();
+  drawNext(); showShakes();
 }
 function gameOver(){
-  state='over'; sOver(); clearSession(); aiming=false; drag=null;
+  state='over'; showShakes(); sOver(); clearSession(); aiming=false; drag=null;
   $('finalScore').textContent=score;
   const dr=$('dailyResult');
-  if(daily){ const k='blobbleJarDaily_'+dailyKey,prev=parseInt(store.get(k,'0'),10)||0; if(score>prev) store.set(k,score); dr.textContent='📅 Today’s challenge best: '+Math.max(score,prev); dr.classList.remove('hidden'); }
+  if(daily){ const k='blobbleJar3Daily_'+dailyKey,prev=parseInt(store.get(k,'0'),10)||0; if(score>prev&&!oldJar) store.set(k,score); dr.textContent='📅 Today’s challenge best: '+Math.max(score,prev); dr.classList.remove('hidden'); }
   else dr.classList.add('hidden');
   $('biggest').textContent=label(maxSeen)+(age==='little'?' ('+colorName(maxSeen)+' '+SH(maxSeen)+')':'');
-  $('newBest').classList.toggle('hidden',!(score>0&&score>=best));
+  $('newBest').classList.toggle('hidden',!(score>0&&score>=best&&!oldJar));
   const nc=$('newCardsLine');
   if(newCards.length){ nc.textContent='🃏 Cards you finished: '+newCards.join(', '); nc.classList.remove('hidden'); } else nc.classList.add('hidden');
   $('overScreen').classList.remove('hidden');
@@ -1923,7 +1974,7 @@ function gameOver(){
 }
 function showTitle(){
   if(state==='play') saveSession();
-  state='title'; fromOne=true; trueMath=true; paused=false; drag=null; aiming=false; aimFrom=null; tut=null;
+  state='title'; fromOne=true; trueMath=true; oldJar=false; showShakes(); paused=false; drag=null; aiming=false; aimFrom=null; tut=null;
   hideOverlays(); $('titleScreen').classList.remove('hidden');
   updTitle(); buildAges(); drawLadder(); drawNext();
 }
@@ -1933,7 +1984,7 @@ function updTitle(){
   const h=$('continueHint');
   if(d){ h.textContent='Score '+d.score+(d.daily?' · daily challenge':d.mode==='easy'?' · practice':''); h.classList.remove('hidden'); }
   else h.classList.add('hidden');
-  $('dailyHint').textContent='Today’s best: '+(parseInt(store.get('blobbleJarDaily_'+todayKey(),'0'),10)||0);
+  $('dailyHint').textContent='Today’s best: '+(parseInt(store.get('blobbleJar3Daily_'+todayKey(),'0'),10)||0);
   const hc=holNow.find(id=>!holDone.has(id)); $('holHint').textContent=hc?holIcon(hc)+' Today’s sticker: '+HOLCARDS[hc].d():''; $('holHint').classList.toggle('hidden',!hc);
   $('cardsHint').textContent='🃏 Challenge cards: '+cardsDone.size+' of '+CARDS.length+' done. See them in 🎨 Style.';
 }
@@ -1951,6 +2002,8 @@ function buildOpts(el,list,cur,onPick,lockFn){
 function buildAges(){
   const to=$('tableOpts'); to.classList.toggle('hidden',age!=='times');
   if(age==='times') buildOpts(to,[2,3,4,5,6,7,8,9,10].map(n=>({id:String(n),name:'×'+n})),String(table),id=>{ table=+id; store.set('blobbleJarTable',id); buildAges(); drawLadder(); drawNext(); });
+  $('twoBtns').classList.toggle('hidden',age==='little'); $('zooLine').classList.toggle('hidden',age!=='little');
+  $('zooLine').textContent=zoo.size?'Your animals ('+zoo.size+' of '+ANIMALS.length+'): '+[...zoo].join(' '):'Make 16 to find an animal! 🐾';
   buildOpts($('ageOpts'),Object.keys(AGES).map(id=>({id,name:AGES[id].name})),age,id=>{ age=id; store.set('blobbleJarAge',id); buildAges(); drawLadder(); drawNext(); });
 }
 function buildHolCards(){
@@ -1997,18 +2050,21 @@ const bits=(list,set)=>list.reduce((a,id,i)=>a+(set.has(id)?2**i:0),0);
 const check=t=>{ let h=7; for(const c of t) h=(h*31+c.charCodeAt(0))%1296; return h.toString(36).toUpperCase().padStart(2,'0'); };
 const num=k=>parseInt(store.get(k,'0'),10)||0;
 function makeCode(){
-  const t=[bits(CARDS.map(c=>c.id),cardsDone),bigBest,num('blobbleJarBest'),num('blobbleJarBestPractice'),bits(HOLIDS,holDone)].map(n=>n.toString(36).toUpperCase()).join('-');
-  return 'BJ1-'+t+'-'+check(t);
+  const t=[bits(CARDS.map(c=>c.id),cardsDone),bigBest,num('blobbleJar3Best'),num('blobbleJar3BestPractice'),bits(HOLIDS,holDone),num('blobbleJar3BestLittle'),bits(ANIMALS,zoo)].map(n=>n.toString(36).toUpperCase()).join('-');
+  return 'BJ2-'+t+'-'+check(t);
 }
 function useCode(raw){
-  const m=String(raw).toUpperCase().replace(/[\s‐‑–—]+/g,c=>/\s/.test(c)?'':'-').match(/^BJ1-((?:[0-9A-Z]{1,9}-){4}[0-9A-Z]{1,9})-([0-9A-Z]{2})$/);
-  if(!m||check(m[1])!==m[2]) return false;
-  const [c,b,s1,s2,h]=m[1].split('-').map(x=>parseInt(x,36));
+  const m=String(raw).toUpperCase().replace(/[\s‐‑–—]+/g,c=>/\s/.test(c)?'':'-').match(/^BJ([12])-((?:[0-9A-Z]{1,9}-){4,6}[0-9A-Z]{1,9})-([0-9A-Z]{2})$/);
+  if(!m||check(m[2])!==m[3]||m[2].split('-').length!==(m[1]==='1'?5:7)) return false;
+  const [c,b,s1,s2,h,s3,z]=m[2].split('-').map(x=>parseInt(x,36));
   CARDS.forEach((x,i)=>{ if(Math.floor(c/2**i)%2) cardsDone.add(x.id); });
   HOLIDS.forEach((id,i)=>{ if(Math.floor(h/2**i)%2) holDone.add(id); });
   bigBest=Math.max(bigBest,Math.min(b,LVCAP));
   store.set('blobbleJarCards',[...cardsDone].join(',')); store.set('blobbleJarHolCards',[...holDone].join(',')); store.set('blobbleJarBig',bigBest);
-  store.set('blobbleJarBest',Math.max(num('blobbleJarBest'),s1)); store.set('blobbleJarBestPractice',Math.max(num('blobbleJarBestPractice'),s2));
+  if(m[1]==='2'){   // older codes used the old scoring, so only their cards, stickers and hats count
+    for(const [k,v] of [['Best',s1],['BestPractice',s2],['BestLittle',s3]]) store.set('blobbleJar3'+k,Math.max(num('blobbleJar3'+k),v));
+    ANIMALS.forEach((a,i)=>{ if(Math.floor(z/2**i)%2) zoo.add(a); }); store.set('blobbleJarZoo',[...zoo].join(','));
+  }
   loadBest(); return true;
 }
 $('copyCode').onclick=()=>{
@@ -2023,7 +2079,7 @@ let resetArm=0;
 $('resetBest').onclick=()=>{
   const b=$('resetBest');
   if(Date.now()-resetArm>4000){ resetArm=Date.now(); b.textContent='Tap again to erase best scores'; setTimeout(()=>{ b.textContent='Start best scores over'; },4000); return; }
-  resetArm=0; store.set('blobbleJarBest',0); store.set('blobbleJarBestPractice',0); loadBest(); if(state==='play'){ best=score; bestEl.textContent=best; store.set(bestKey(),best); } b.textContent='Best scores erased'; buildStyle();
+  resetArm=0; for(const k of ['Best','BestPractice','BestLittle']) store.set('blobbleJar3'+k,0); loadBest(); if(state==='play'){ best=score; bestEl.textContent=best; store.set(bestKey(),best); } b.textContent='Best scores erased'; buildStyle();
 };
 let styleWasPaused=false;
 $('styleBtn').onclick=()=>{ if(busy()) return; buildStyle(); styleWasPaused=paused; paused=true; aiming=false; drag=null; $('styleScreen').classList.remove('hidden'); };
@@ -2062,6 +2118,7 @@ setWorld(wantLand(),wantSize(wantLand()));
 for(let i=0;i<7;i++) blobs.push(makeBlob(L+40+Math.random()*(R-L-80),DANGER+60+Math.random()*(FLOOR-DANGER-140),(Math.random()*5)|0,null,{vx:(Math.random()-.5)*200}));
 { const v='Blobble Jar v'+VERSION+' · '+BUILD; $('verTitle').textContent=v; $('verStyle').textContent=v; document.documentElement.setAttribute('data-version',VERSION); }
 loadBest(); applyTheme(); fit(); drawLadder(); drawNext(); buildAges(); updTitle();
+if(num('blobbleJarBest')>0&&store.get('blobbleJar3Told','0')!=='1'){ store.set('blobbleJar3Told','1'); setTimeout(()=>showToast('⭐ New scoring! Combos pay more, so best scores start fresh.'),900); }
 // iPhones often reload a page you left for a while: reopen your saved jar, paused, so nothing is lost
 { const d=loadSession(); if(d){ resumeGame(d); setPause(true); } }
 // stop the page from scrolling or bouncing under your finger (settings screens can still scroll)
