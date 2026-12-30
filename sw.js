@@ -1,6 +1,6 @@
 // Blobble Jar offline helper: stores the game on the device after the first visit.
 // Change the version number whenever you upload a new version of the game.
-const CACHE = 'blobble-jar-v21';
+const CACHE = 'blobble-jar-v22';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 // 'reload' always asks the website itself. Without it the browser can hand back a page it saved minutes ago, and the old game gets stuck.
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
